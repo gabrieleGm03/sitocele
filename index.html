@@ -468,30 +468,24 @@ else{
   sec.style.minHeight='100vh';
   sec.style.position='sticky';
   sec.style.top='0';
-  const hs=$('.hon'),dots=$('#dots i');
-  gsap.set(hs.slice(1),{autoAlpha:0});
-  gsap.set(sec,{backgroundColor:hs[0].dataset.bg,color:hs[0].dataset.ink});
-  const vt=gsap.timeline({
-    scrollTrigger:{trigger:runway,start:'top top',end:()=>'+='+(runway.offsetHeight-sec.offsetHeight),scrub:1,invalidateOnRefresh:true},
-    onUpdate(){
-      const time=this.time();
-      const index=time>=this.labels.castagno+.45?2:time>=this.labels.millefiori+.45?1:0;
-      dots.forEach((dot,i)=>dot.classList.toggle('on',i===index));
-      sec.classList.toggle('dark',index===2);
-    }
-  });
-  vt.from(hs[0].querySelector('.jar img'),{scale:.92,yPercent:4,duration:1,ease:'power2.out'})
-    .fromTo(hs[0].querySelector('.shine'),{backgroundPosition:'160% 0'},{backgroundPosition:'-60% 0',duration:1.1,ease:'none'},0);
-  ['millefiori','castagno'].forEach((label,index)=>{
-    const previous=hs[index],next=hs[index+1];
-    vt.addLabel(label,'+=.5')
-      .fromTo(previous,{autoAlpha:1},{autoAlpha:0,duration:.9,ease:'none',immediateRender:false},label)
-      .fromTo(next,{autoAlpha:0},{autoAlpha:1,duration:.9,ease:'none',immediateRender:false},label)
-      .to(sec,{backgroundColor:next.dataset.bg,color:next.dataset.ink,duration:.9,ease:'none'},label)
-      .fromTo(next.querySelector('.jar'),{yPercent:8,scale:.98},{yPercent:0,scale:1,duration:.9,ease:'power2.out',immediateRender:false},label)
-      .fromTo(next.querySelector('.shine'),{backgroundPosition:'160% 0'},{backgroundPosition:'-60% 0',duration:1.1,ease:'none',immediateRender:false},label);
-  });
-  vt.to({},{duration:.6});
+  const hs=[...sec.querySelectorAll('.hon')],dots=[...sec.querySelectorAll('#dots i')];
+  let shown=-1;
+  function showHoney(){
+    const distance=Math.max(1,runway.offsetHeight-sec.offsetHeight);
+    const progress=Math.max(0,Math.min(1,-runway.getBoundingClientRect().top/distance));
+    const index=Math.min(hs.length-1,Math.floor(progress*hs.length));
+    if(index===shown)return;
+    shown=index;
+    hs.forEach((h,i)=>{h.style.visibility=i===index?'visible':'hidden'});
+    dots.forEach((dot,i)=>dot.classList.toggle('on',i===index));
+    sec.style.backgroundColor=hs[index].dataset.bg;
+    sec.style.color=hs[index].dataset.ink;
+    sec.classList.toggle('dark',index===2);
+  }
+  sec.style.transition='background-color .3s ease, color .25s ease';
+  window.addEventListener('scroll',showHoney,{passive:true});
+  window.addEventListener('resize',showHoney,{passive:true});
+  showHoney();
   /* galleria orizzontale */
   const tr=$('#hzTrack');
   gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#viaggio',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:.35,invalidateOnRefresh:true}});
