@@ -447,8 +447,8 @@ else{
   const gl=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
   if(gl&&(navigator.hardwareConcurrency||4)>=4){
     const add=(src,cb)=>{const t=document.createElement('script');t.src=src;t.onload=cb;document.head.appendChild(t)};
-    add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',()=>add('jar3d.js?v=5',()=>{
-      jar3=window.makeJar3D&&makeJar3D($('#j3dHost'),[{name:'Acacia',color:'#f2cf4f'},{name:'Millefiori',color:'#e0911c'},{name:'Castagno',color:'#5e1d0a'}]);
+    add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',()=>add('jar3d.js?v=6',()=>{
+      jar3=window.makeJar3D&&makeJar3D($('#j3dHost'),[{name:'Acacia',color:'#f0cf5a'},{name:'Millefiori',color:'#d07c10'},{name:'Castagno',color:'#3f1305'}]);
       if(jar3){sec.classList.add('has3d');const p0=vt.scrollTrigger?vt.scrollTrigger.progress:0;jar3.set(Math.max(0,Math.min(1,(p0*3-.5)/2)))}
     }));
   }

@@ -9,11 +9,11 @@ window.makeJar3D = (host, honeys) => {
   host.appendChild(renderer.domElement);
   const scene = new T.Scene();
   const cam = new T.PerspectiveCamera(28, 1, 0.1, 50);
-  cam.position.set(0, 0.35, 9.2);
+  cam.position.set(0, 0.35, 10.6);
   cam.lookAt(0, 0.05, 0);
 
-  scene.add(new T.HemisphereLight(0xfff6e5, 0x4a2a12, 0.75));
-  const key = new T.DirectionalLight(0xffffff, 0.9); key.position.set(-4, 5, 6); scene.add(key);
+  scene.add(new T.HemisphereLight(0xfff6e5, 0x4a2a12, 0.55));
+  const key = new T.DirectionalLight(0xffffff, 0.75); key.position.set(-4, 5, 6); scene.add(key);
   const rim = new T.PointLight(0xffc766, 1.3, 30); rim.position.set(3.5, 1.5, -4); scene.add(rim);
   const fill = new T.PointLight(0xffffff, 0.35, 30); fill.position.set(4, -1, 5); scene.add(fill);
 
@@ -24,7 +24,7 @@ window.makeJar3D = (host, honeys) => {
   const glassMat = new T.MeshPhongMaterial({ color: 0xffffff, specular: 0xffffff, shininess: 140, transparent: true, opacity: 0.2, side: T.DoubleSide, depthWrite: false });
   jar.add(new T.Mesh(new T.LatheGeometry(prof, seg), glassMat));
   // miele
-  const honeyMat = new T.MeshPhongMaterial({ color: 0xf0c94a, specular: 0xfff0c0, shininess: 90, emissive: 0x3a2000 });
+  const honeyMat = new T.MeshPhongMaterial({ color: 0xf0c94a, specular: 0x8a6a40, shininess: 60, emissive: 0x3a2000 });
   const honeyProf = [[0, -1.19], [0.88, -1.19], [0.95, -1.12], [0.955, -1.0], [0.955, 0.9], [0.92, 0.98], [0.0, 0.98]].map(p => new T.Vector2(p[0], p[1]));
   const honey = new T.Mesh(new T.LatheGeometry(honeyProf, seg), honeyMat);
   jar.add(honey);
@@ -72,7 +72,7 @@ window.makeJar3D = (host, honeys) => {
     const f = shown * (cols.length - 1), i = Math.min(cols.length - 2, Math.floor(f)), k = f - i;
     const e = k < 0.35 ? 0 : k > 0.65 ? 1 : (k - 0.35) / 0.3;
     tmp.copy(cols[i]).lerp(cols[i + 1], e * e * (3 - 2 * e));
-    honeyMat.color.copy(tmp); honeyMat.emissive.copy(tmp).multiplyScalar(0.18);
+    honeyMat.color.copy(tmp); honeyMat.emissive.copy(tmp).multiplyScalar(0.07);
     setName(Math.round(f));
     const vel = (target - prog); prog = target; tiltV += (vel * 6 - tiltV) * 0.08;
     jar.rotation.y = -0.35 + shown * Math.PI * 2.4 + Math.sin(t / 1600) * 0.06;
