@@ -339,7 +339,7 @@ $('#stage').innerHTML=honeys.map(h=>`<article class="hon" data-bg="${h.bg}" data
 $$('.notes .pr dt').forEach(d=>d.remove());
 
 const prods=[['Miele','Acacia','Da 6,50 EUR','jar-acacia','#efe0a0'],['Miele','Millefiori','Da 6,00 EUR','jar-millefiori','#eab35a'],['Miele','Castagno','Da 7,00 EUR','jar-castagno','#c98a4a'],['Miele in favo','Acacia','Da 10,00 EUR','favo2','#e9c87a']];
-$('#grid').innerHTML=prods.map(p=>`<a class="card" href="${SHOP}" style="--tone:${p[4]}"><div class="ph${p[3]==='favo2'?' cov':''}"><img src="img/${p[3]}.webp" alt="${p[1]}"></div><div class="tx"><span><small>${p[0]}</small><strong>${p[1]}</strong></span><em>${p[2]}</em></div></a>`).join('');
+$('#grid').innerHTML=prods.map(p=>`<a class="card" href="shop.html#${p[3]==='favo2'?'favo':p[3].replace('jar-','')}" style="--tone:${p[4]}"><div class="ph${p[3]==='favo2'?' cov':''}"><img src="img/${p[3]}.webp" alt="${p[1]}"></div><div class="tx"><span><small>${p[0]}</small><strong>${p[1]}</strong></span><em>${p[2]}</em></div></a>`).join('');
 
 const words=['Castagno','Acacia','Millefiori','Propoli','Polline','Miele in favo','Pappa reale'];
 const seq=words.map(w=>`<span>${w}${HEX}</span>`).join('');

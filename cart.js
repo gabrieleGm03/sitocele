@@ -21,6 +21,8 @@ window.SEPHORA = (() => {
     {id:'propoli-spray', name:'Propoli Spray', cat:'Propoli', kick:'Dall\'alveare', tone:'#c99d72', img:'',
      desc:'Composizione, modalità d\'uso e disponibilità saranno definite a breve.', sizes:[['20 ml',12]]}
   ];
+  const HONEY = [['Origine','Garfagnana, Toscana'],['Conservazione','In luogo fresco e asciutto, lontano da fonti di calore, con il vasetto ben chiuso'],['Cristallizzazione','È un processo naturale e non altera la qualità: per renderlo di nuovo fluido basta scaldarlo a bagnomaria sotto i 40 °C'],['Avvertenza','Il miele non va dato ai bambini sotto l\'anno di età']];
+  products.forEach(p => { p.info = ['Miele','Miele in favo'].includes(p.cat) ? HONEY : [['Origine','Garfagnana, Toscana'],['Informazioni','Composizione, uso e conservazione ti vengono indicati su richiesta prima dell\'ordine']]; });
   const eur = n => n.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' EUR';
   const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const read = () => { try { const c = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(c) ? c.filter(i => products.some(p => p.id === i.id)) : []; } catch (e) { return []; } };
