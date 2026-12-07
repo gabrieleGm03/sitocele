@@ -6,6 +6,7 @@
 <title>Bottega Le Api di Sephora</title>
 <meta name="description" content="La bottega online di Le Api di Sephora: mieli e prodotti dell'alveare della Garfagnana.">
 <link rel="icon" href="img/logo-mark.webp">
+<script src="fx.js?v=5"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -107,8 +108,8 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="index.html?v=5"><img src="img/logo-mark.webp" alt="">Le Api di Sephora</a>
-  <nav class="nav" aria-label="Principale"><a href="index.html?v=5#storia">Storia</a><a href="index.html?v=5#mieli">I mieli</a><a href="shop.html?v=5" aria-current="page">Shop</a><a href="index.html?v=5#contatti">Contatti</a></nav>
+  <a class="brand" href="index.html?v=6"><img src="img/logo-mark.webp" alt="">Le Api di Sephora</a>
+  <nav class="nav" aria-label="Principale"><a href="index.html?v=6#storia">Storia</a><a href="index.html?v=6#mieli">I mieli</a><a href="shop.html?v=6" aria-current="page">Shop</a><a href="index.html?v=6#contatti">Contatti</a></nav>
   <button class="cart" type="button" id="openCart">Carrello <b data-count>0</b></button>
 </header>
 
@@ -148,7 +149,7 @@
 <footer class="foot">
   <div class="wrap">
     <img src="img/logo.webp" alt="Le Api di Sephora">
-    <nav aria-label="Fondo pagina"><a href="index.html?v=5">Home</a><a href="index.html?v=5#storia">Storia</a><a href="shop.html?v=5">Shop</a><a href="checkout.html?v=5">Richiesta d'ordine</a></nav>
+    <nav aria-label="Fondo pagina"><a href="index.html?v=6">Home</a><a href="index.html?v=6#storia">Storia</a><a href="shop.html?v=6">Shop</a><a href="checkout.html?v=6">Richiesta d'ordine</a></nav>
     <p>Miele artigianale della Garfagnana<br>© 2026 Le Api di Sephora</p>
   </div>
 </footer>
@@ -163,7 +164,7 @@
     <div class="df" id="df">
       <div class="tot"><span>Totale prodotti</span><b id="tot">0,00 EUR</b></div>
       <p>Il costo della consegna ti viene comunicato prima della conferma.</p>
-      <a class="btn fill" href="checkout.html?v=5">Procedi con la richiesta</a>
+      <a class="btn fill" href="checkout.html?v=6">Procedi con la richiesta</a>
     </div>
   </aside>
 </div>
@@ -200,7 +201,7 @@ $('#grid').addEventListener('click',e=>{
   const s=e.target.closest('[data-s]');
   if(s){sel[id]=s.dataset.s;card.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b===s));card.querySelector('.pr').textContent=S.eur(pr(S.find(id)));return}
   const a=e.target.closest('[data-add]');
-  if(a){S.add(id,sel[id],1);a.textContent='Aggiunto';a.classList.add('ok');setTimeout(()=>{a.textContent='Aggiungi';a.classList.remove('ok')},1400);openD()}
+  if(a){S.add(id,sel[id],1);a.textContent='Aggiunto';a.classList.add('ok');setTimeout(()=>{a.textContent='Aggiungi';a.classList.remove('ok')},1400);window.SEPHORA_FLY&&SEPHORA_FLY(card.querySelector('.ph img'),$('#openCart b'))}
 });
 
 let qty=1,cur=null;const sheet=$('#sheet'),sbox=$('#sbox');
@@ -220,7 +221,7 @@ sheet.addEventListener('click',e=>{
   const r=e.target.closest('[data-rel]');if(r)return openP(r.dataset.rel);
   const z=e.target.closest('[data-ss]');if(z){sel[cur.id]=z.dataset.ss;sbox.querySelectorAll('[data-ss]').forEach(b=>b.setAttribute('aria-pressed',b===z));$('#spr').textContent=S.eur(pr(cur));render();return}
   const q=e.target.closest('[data-q]');if(q){qty=Math.max(1,Math.min(24,qty+ +q.dataset.q));$('#sq').textContent=qty;return}
-  const a=e.target.closest('[data-sadd]');if(a){S.add(cur.id,sel[cur.id],qty);closeP();openD()}
+  const a=e.target.closest('[data-sadd]');if(a){S.add(cur.id,sel[cur.id],qty);window.SEPHORA_FLY&&SEPHORA_FLY(sbox.querySelector('.sph img'),$('#openCart b'));closeP()}
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))closeP()});
 const fromHash=()=>{const h=location.hash.slice(1);if(h&&S.find(h))openP(h)};

@@ -7,6 +7,7 @@
 <meta name="description" content="Miele artigianale della Garfagnana: acacia, millefiori, castagno e i prodotti dell'alveare.">
 <meta name="theme-color" content="#24150c">
 <link rel="icon" href="img/logo-mark.webp">
+<script src="fx.js?v=5"></script>
 <link rel="preload" as="image" href="img/home.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +25,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
+.wo{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}.wi{display:inline-block}
 a{color:inherit}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacing:-.015em;margin:0;text-wrap:balance}
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,20px)}
@@ -68,8 +70,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
 <div class="bar" id="bar"></div>
 <header class="top" id="top">
   <a class="brand" href="#home"><img src="img/logo-mark.webp" alt="">Le Api di Sephora</a>
-  <nav class="nav" aria-label="Principale"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="shop.html?v=5">Shop</a><a href="#contatti">Contatti</a></nav>
-  <a class="cart" href="shop.html?v=5">Carrello (<span data-count>0</span>)</a>
+  <nav class="nav" aria-label="Principale"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="shop.html?v=6">Shop</a><a href="#contatti">Contatti</a></nav>
+  <a class="cart" href="shop.html?v=6">Carrello (<span data-count>0</span>)</a>
 </header>
 
 <style>
@@ -114,7 +116,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
       <p class="hero-lead">Il lavoro delle api, le fioriture della montagna e una cura tutta artigianale.</p>
       <div class="hero-cta">
         <a class="btn fill mag" href="#mieli">Scopri i mieli <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
-        <a class="btn line mag" href="shop.html?v=5">Vai allo shop</a>
+        <a class="btn line mag" href="shop.html?v=6">Vai allo shop</a>
       </div>
     </div>
   </div>
@@ -194,6 +196,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
 .dots i{width:14px;height:16px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:currentColor;opacity:.25;transition:opacity .4s}
 .dots i.on{opacity:1}
 .vars.dark .notes div{border-bottom-color:rgba(245,236,219,.25)}
+.j3d{display:none}
+.vars.pin.has3d .j3d{display:grid;position:absolute;inset:0;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);pointer-events:none}
+.j3d div{grid-column:2;position:relative}
+.j3d div::after{content:"";position:absolute;left:18%;right:18%;bottom:7%;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(36,21,12,.4),rgba(36,21,12,0))}
+.j3d canvas{position:absolute;inset:0;width:100%;height:100%}
+.vars.pin.has3d .jar{visibility:hidden}
 </style>
 <section class="vars" id="mieli">
   <div class="wrap vars-head"><h2>Tre mieli, tre stagioni della Garfagnana</h2></div>
@@ -202,14 +210,28 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
 </section>
 
 <style>
-.wide{background:var(--paper);padding:120px 0 0}
-.wide figure{margin:0 max(4vw,20px);position:relative;height:88vh;min-height:520px;overflow:hidden;border-radius:24px;will-change:transform}
-.wide img{width:100%;height:118%;object-fit:cover;object-position:50% 50%}
-.wide figure::after{content:"";position:absolute;inset:0;background:linear-gradient(20deg,rgba(24,13,6,.7) 0%,rgba(24,13,6,0) 55%)}
-.wide figcaption{z-index:1;position:absolute;left:max(8vw,40px);bottom:60px;max-width:15em;color:var(--paper);font:500 clamp(34px,3.6vw,58px)/1.05 var(--serif);text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.hz{background:var(--wax);color:var(--paper);padding:110px 0 120px;overflow:hidden}
+.hz-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26em);gap:40px;align-items:end;margin-bottom:56px}
+.hz-head h2{font-size:clamp(44px,4.6vw,72px)}
+.hz-head h2 em{color:var(--honey)}
+.hz-head p{margin:0;opacity:.75}
+.hz-track{display:flex;gap:28px;padding:0 max(4vw,20px);width:max-content;will-change:transform}
+.hz figure{margin:0;flex:none;height:min(68vh,640px);display:flex;flex-direction:column;gap:16px}
+.hz .im{flex:1;border-radius:22px;overflow:hidden;position:relative}
+.hz .im img{position:absolute;inset:0;width:118%;max-width:none;height:100%;object-fit:cover;left:-9%;will-change:transform}
+.hz figcaption{display:flex;gap:14px;align-items:baseline;font-size:16px;opacity:.85;max-width:30em}
+.hz figcaption b{font:italic 600 26px var(--serif);color:var(--honey);flex:none}
+.hz .w1{width:60vw}.hz .w2{width:32vw}.hz .w3{width:28vw}.hz .w4{width:46vw}
+@media (max-width:900px){.hz-head{grid-template-columns:minmax(0,1fr)}.hz-wrap{overflow-x:auto;scroll-snap-type:x mandatory}.hz figure{scroll-snap-align:start;height:440px}.hz .w1,.hz .w2,.hz .w3,.hz .w4{width:82vw}.hz .im img{width:100%;left:0}}
 </style>
-<section class="wide" aria-label="L'apiario">
-  <figure id="wideFig"><img id="wideImg" src="img/apiario.webp" alt="Arnie di legno in un prato di montagna con le Apuane sullo sfondo"><figcaption>Ogni vasetto racconta il momento della sua raccolta.</figcaption></figure>
+<section class="hz" id="viaggio" aria-labelledby="hzT">
+  <div class="wrap hz-head"><h2 id="hzT" class="rv">Dall'alveare <em>al vasetto</em></h2><p class="rv">Il percorso del nostro miele, dalle arnie tra le colline fino alla tua tavola.</p></div>
+  <div class="hz-wrap"><div class="hz-track" id="hzTrack">
+    <figure class="w1"><div class="im"><img src="img/apiario.webp" alt="Arnie di legno in un prato di montagna con le Apuane sullo sfondo"></div><figcaption><b>L'apiario</b>Le arnie in un prato di montagna, tra le colline della Garfagnana.</figcaption></figure>
+    <figure class="w2"><div class="im"><img src="img/favo2.webp" alt="Telaio di favo con celle piene di miele"></div><figcaption><b>Il favo</b>Le api riempiono le celle di miele e le chiudono con la cera.</figcaption></figure>
+    <figure class="w3"><div class="im"><img src="img/cola.webp" alt="Miele che cola da un cucchiaio di legno"></div><figcaption><b>La lavorazione</b>Con attenzione e in piccoli lotti, per conservarne profumi e carattere.</figcaption></figure>
+    <figure class="w4"><div class="im"><img src="img/home.webp" alt="Tre vasetti di miele su un tavolo di legno"></div><figcaption><b>Il vasetto</b>Ogni vasetto racconta il momento della sua raccolta.</figcaption></figure>
+  </div></div>
 </section>
 
 <style>
@@ -239,7 +261,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
   <div class="wrap">
     <div class="prods-head"><h2 class="rv">Dall'alveare alla tua tavola</h2><p class="rv">Una piccola selezione per conoscere i profumi della Garfagnana e i prodotti che nascono dall'alveare.</p></div>
     <div class="grid" id="grid"></div>
-    <div class="more"><p>Nello shop trovi anche propoli, polline, pappa reale fresca, Propoli Junior e Propoli Spray.</p><a class="btn line mag" href="shop.html?v=5">Vedi tutto lo shop</a></div>
+    <div class="more"><p>Nello shop trovi anche propoli, polline, pappa reale fresca, Propoli Junior e Propoli Spray.</p><a class="btn line mag" href="shop.html?v=6">Vedi tutto lo shop</a></div>
   </div>
 </section>
 
@@ -298,7 +320,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
     <span class="mail">info@leapidisephora.it</span>
     <footer class="foot">
       <img src="img/logo.webp" alt="Le Api di Sephora">
-      <nav aria-label="Fondo pagina"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="#prodotti">Prodotti</a><a href="shop.html?v=5">Shop</a></nav>
+      <nav aria-label="Fondo pagina"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="#prodotti">Prodotti</a><a href="shop.html?v=6">Shop</a></nav>
       <p>Miele artigianale della Garfagnana<br>© 2026 Le Api di Sephora</p>
     </footer>
   </div>
@@ -337,9 +359,10 @@ $('#stage').innerHTML=honeys.map(h=>`<article class="hon" data-bg="${h.bg}" data
  <div class="jar"><img src="img/jar-${h.img}.webp" alt="Vasetto di miele di ${h.n.toLowerCase()}"></div>
  <dl class="notes"><div><dt>Colore</dt><dd>${h.col}</dd></div><div><dt>Sapore</dt><dd>${h.gus}</dd></div><div><dt>A tavola</dt><dd>${h.uso}</dd></div><div class="pr"><dt class="sr">Prezzo</dt><dd>${h.p}</dd></div></dl></article>`).join('');
 $$('.notes .pr dt').forEach(d=>d.remove());
+$('#stage').insertAdjacentHTML('beforeend','<div class="j3d" aria-hidden="true"><div id="j3dHost"></div></div>');
 
 const prods=[['Miele','Acacia','Da 6,50 EUR','jar-acacia','#efe0a0'],['Miele','Millefiori','Da 6,00 EUR','jar-millefiori','#eab35a'],['Miele','Castagno','Da 7,00 EUR','jar-castagno','#c98a4a'],['Miele in favo','Acacia','Da 10,00 EUR','favo2','#e9c87a']];
-$('#grid').innerHTML=prods.map(p=>`<a class="card" href="shop.html?v=5#${p[3]==='favo2'?'favo':p[3].replace('jar-','')}" style="--tone:${p[4]}"><div class="ph${p[3]==='favo2'?' cov':''}"><img src="img/${p[3]}.webp" alt="${p[1]}"></div><div class="tx"><span><small>${p[0]}</small><strong>${p[1]}</strong></span><em>${p[2]}</em></div></a>`).join('');
+$('#grid').innerHTML=prods.map(p=>`<a class="card" href="shop.html?v=6#${p[3]==='favo2'?'favo':p[3].replace('jar-','')}" style="--tone:${p[4]}"><div class="ph${p[3]==='favo2'?' cov':''}"><img src="img/${p[3]}.webp" alt="${p[1]}"></div><div class="tx"><span><small>${p[0]}</small><strong>${p[1]}</strong></span><em>${p[2]}</em></div></a>`).join('');
 
 const words=['Castagno','Acacia','Millefiori','Propoli','Polline','Miele in favo','Pappa reale'];
 const seq=words.map(w=>`<span>${w}${HEX}</span>`).join('');
@@ -371,14 +394,20 @@ else{
  /* titolo lettera per lettera */
  $$('#heroTitle .row').forEach(r=>{r.innerHTML=[...r.textContent].map(c=>c===' '?' ':`<span class="ch" aria-hidden="true">${c}</span>`).join('')});
  loader.style.animation='none';
- const intro=gsap.timeline({delay:.7});
- intro.to(loader,{yPercent:-100,duration:.7,ease:'expo.inOut'})
-  .set(loader,{display:'none'})
+ const came=!!window.SEPHORA_CAME;if(came)loader.style.display='none';
+ const intro=gsap.timeline({delay:came?.25:.7});
+ if(!came)intro.to(loader,{yPercent:-100,duration:.7,ease:'expo.inOut'}).set(loader,{display:'none'});
+ intro
   .from('.hero-ph',{scale:1.2,duration:2.2,ease:'expo.out'},'-=.7')
   .from('.top',{yPercent:-100,duration:1,ease:'expo.out',clearProps:'transform'},'-=1.4')
   .from('#heroTitle .ch',{yPercent:110,rotate:8,opacity:0,duration:1.1,stagger:.035,ease:'expo.out'},'-=1.8')
   .from('.hero-txt .kick,.hero-lead,.hero-cta',{y:30,opacity:0,duration:1,stagger:.08,ease:'power3.out'},'-=.9')
   .from('.facts>*',{y:20,opacity:0,duration:.8,stagger:.08,ease:'power3.out'},'-=.7');
+
+ /* profondità sulla home: la foto segue appena il mouse */
+ if(fine){const px=gsap.quickTo('.hero-ph','x',{duration:1.2,ease:'power3.out'}),py=gsap.quickTo('.hero-ph','y',{duration:1.2,ease:'power3.out'}),tx=gsap.quickTo('.hero-txt','x',{duration:1.2,ease:'power3.out'});
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;px(-dx*26);py(-dy*18);tx(dx*10)});
+  hero.addEventListener('pointerleave',()=>{px(0);py(0);tx(0)})}
 
  /* parallasse hero in uscita */
  gsap.to('.hero-main',{yPercent:-12,opacity:.3,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
@@ -395,7 +424,10 @@ else{
  gsap.ticker.add(()=>{mv*=.92;const t=md*(1+mv);mq.timeScale(mq.timeScale()+(t-mq.timeScale())*.12)});
 
  /* testi che salgono */
- $$('.rv').forEach(el=>gsap.from(el,{y:28,opacity:0,duration:.7,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 94%'}}));
+ const words=el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}const o=document.createElement('span');o.className='wo';const i=document.createElement('span');i.className='wi';i.textContent=w;o.appendChild(i);f.appendChild(o)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(el)};
+ $$('h2.rv').forEach(el=>{words(el);gsap.from(el.querySelectorAll('.wi'),{yPercent:110,duration:.8,stagger:.045,ease:'power4.out',scrollTrigger:{trigger:el,start:'top 92%'}})});
+ $$('.rv:not(h2)').forEach(el=>gsap.from(el,{y:28,opacity:0,duration:.7,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 94%'}}));
+ $$('.faqimg,.card .ph').forEach(el=>gsap.fromTo(el,{clipPath:'inset(12% 12% 12% 12% round 24px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
 
  const mm=gsap.matchMedia();
  mm.add('(min-width: 901px)',()=>{
@@ -411,10 +443,19 @@ else{
 
   /* tre mieli in stile Apple */
   const sec=$('#mieli');sec.classList.add('pin');
+  let jar3=null;
+  const gl=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
+  if(gl&&(navigator.hardwareConcurrency||4)>=4){
+    const add=(src,cb)=>{const t=document.createElement('script');t.src=src;t.onload=cb;document.head.appendChild(t)};
+    add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',()=>add('jar3d.js?v=5',()=>{
+      jar3=window.makeJar3D&&makeJar3D($('#j3dHost'),[{name:'Acacia',color:'#f2cf4f'},{name:'Millefiori',color:'#e0911c'},{name:'Castagno',color:'#5e1d0a'}]);
+      if(jar3){sec.classList.add('has3d');const p0=vt.scrollTrigger?vt.scrollTrigger.progress:0;jar3.set(Math.max(0,Math.min(1,(p0*3-.5)/2)))}
+    }));
+  }
   const hs=$$('.hon'),dots=$$('#dots i');
   gsap.set(hs.slice(1),{autoAlpha:0});
   const vt=gsap.timeline({scrollTrigger:{trigger:sec,start:'top top',end:'+=170%',pin:true,scrub:.35,
-   onUpdate:s=>{const i=Math.min(2,Math.floor(s.progress*2.999));dots.forEach((d,j)=>d.classList.toggle('on',j===i));sec.classList.toggle('dark',i===2)}}});
+   onUpdate:s=>{jar3&&jar3.set(Math.max(0,Math.min(1,(s.progress*3-.5)/2)));const i=Math.min(2,Math.floor(s.progress*2.999));dots.forEach((d,j)=>d.classList.toggle('on',j===i));sec.classList.toggle('dark',i===2)}}});
   vt.from(hs[0].querySelector('.jar img'),{rotate:-8,y:60,duration:1});
   [1,2].forEach(i=>{const a=hs[i-1],b=hs[i];
    vt.to(a.querySelector('.nm'),{yPercent:-40,autoAlpha:0,duration:1},'+=.6')
@@ -426,13 +467,13 @@ else{
      .from(b.querySelector('.jar'),{y:300,rotate:14,scale:.85,autoAlpha:0,duration:1.2,ease:'power3.out'},'<')
      .from(b.querySelectorAll('.notes>div'),{x:-40,autoAlpha:0,stagger:.12,duration:.7},'<.3')});
   vt.to({},{duration:.6});
-  return()=>{sec.classList.remove('pin','dark');gsap.set(hs,{clearProps:'all'});gsap.set(sec,{clearProps:'backgroundColor,color'})};
+  /* galleria orizzontale */
+  const tr=$('#hzTrack');
+  gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#viaggio',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:.35,invalidateOnRefresh:true}});
+  $$('#hzTrack .im img').forEach(im=>gsap.fromTo(im,{xPercent:6},{xPercent:-6,ease:'none',scrollTrigger:{trigger:'#viaggio',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),scrub:.35,invalidateOnRefresh:true}}));
+  return()=>{sec.classList.remove('pin','dark','has3d');gsap.set(hs,{clearProps:'all'});gsap.set(sec,{clearProps:'backgroundColor,color'})};
  });
 
- /* foto larga che si apre */
- gsap.fromTo('#wideFig',{scale:.9},{scale:1,ease:'none',scrollTrigger:{trigger:'#wideFig',start:'top 85%',end:'top 15%',scrub:true}});
- gsap.fromTo('#wideImg',{yPercent:-10},{yPercent:0,ease:'none',scrollTrigger:{trigger:'#wideFig',start:'top bottom',end:'bottom top',scrub:true}});
- gsap.from('#wideFig figcaption',{y:30,opacity:0,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'#wideFig',start:'top 70%'}});
 
  /* card in 3D */
  gsap.from('.card',{y:40,opacity:0,duration:.7,stagger:.06,ease:'power3.out',scrollTrigger:{trigger:'#grid',start:'top 92%'}});
