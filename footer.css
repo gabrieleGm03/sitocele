@@ -1,0 +1,31 @@
+/* Piè di pagina condiviso: contatti, link, legali, newsletter */
+.ft{color:var(--paper);font:15px/1.6 var(--sans)}
+.ft-page{background:var(--wax);margin-top:110px}
+.ft-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.7fr) minmax(0,.8fr) minmax(0,1.35fr);gap:clamp(28px,4vw,64px);padding:84px 0 64px;border-top:1px solid rgba(245,236,219,.16);margin-top:110px}
+.ft-page .ft-in{border-top:0;margin-top:0}
+.ft h3{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--honey);margin:0 0 18px}
+.ft a{color:inherit;text-decoration:none;opacity:.8;transition:opacity .25s,color .25s}
+.ft a:hover{opacity:1;color:var(--honey)}
+.ft-brand{display:inline-flex;align-items:center;gap:12px;font:600 26px/1 var(--serif);opacity:1!important}
+.ft-brand img{width:46px;height:46px}
+.ft address{font-style:normal;opacity:.75;margin:22px 0 18px}
+.ft-ct{display:flex;flex-direction:column;gap:4px;margin:0}
+.ft-col{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+.ft-soc{display:flex;gap:16px;margin-top:14px}
+.ft-soc svg{width:20px;height:20px;display:block}
+.ft-nl p.ft-t{font:500 clamp(24px,2vw,30px)/1.2 var(--serif);margin:0 0 22px;color:var(--paper)}
+.ft-field{display:flex;align-items:center;border-bottom:1px solid rgba(245,236,219,.45);transition:border-color .25s}
+.ft-field:focus-within{border-color:var(--honey)}
+.ft-field input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--paper);font:16px var(--sans);padding:12px 0}
+.ft-field input::placeholder{color:rgba(245,236,219,.55)}
+.ft-field button{background:none;border:0;color:var(--paper);cursor:pointer;padding:10px 0 10px 12px;transition:transform .3s,color .25s}
+.ft-field button:hover{color:var(--honey);transform:translateX(4px)}
+.ft-field svg{width:20px;height:20px;display:block}
+.ft-ok{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13px;opacity:.8;cursor:pointer}
+.ft-ok input{accent-color:var(--honey);margin-top:3px}
+.ft-ok a{text-decoration:underline;opacity:1}
+.ft-msg{font-size:13px;color:var(--honey);margin:10px 0 0;min-height:1.2em}
+.ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;padding:26px 0 34px;border-top:1px solid rgba(245,236,219,.16);font-size:13px;opacity:.6}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:1000px){.ft-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ft-id,.ft-nl{grid-column:1/-1}}
+@media (max-width:560px){.ft-in{grid-template-columns:minmax(0,1fr)}.ft-in>*{grid-column:auto}}

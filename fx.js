@@ -34,6 +34,18 @@ html.pt-out::after{opacity:1;pointer-events:auto;transition:opacity .2s cubic-be
     setTimeout(() => { location.href = url.href; }, 210);
   });
   addEventListener('pageshow', ev => { if (ev.persisted) root.classList.remove('pt-out', 'pt-in'); });
+  /* newsletter del piè di pagina: per ora prepara una mail di iscrizione */
+  document.addEventListener('submit', e => {
+    const f = e.target;
+    if (!f || f.id !== 'ftNl') return;
+    e.preventDefault();
+    const em = f.email.value.trim(), msg = f.querySelector('.ft-msg');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = 'Controlla l\'indirizzo email.'; f.email.focus(); return; }
+    if (!f.ok.checked) { msg.textContent = 'Per iscriverti serve la spunta sulla Privacy Policy.'; return; }
+    location.href = 'mailto:info@leapidisephora.it?subject=' + encodeURIComponent('Iscrizione alla newsletter') + '&body=' + encodeURIComponent('Vorrei ricevere la newsletter de Le Api di Sephora a questo indirizzo: ' + em);
+    msg.textContent = 'Grazie! Si è aperta una mail già pronta: inviala per completare l\'iscrizione.';
+    f.reset();
+  });
   window.SEPHORA_FLY = (img, target) => {
     if (!img || !target || rm) { target && target.classList.remove('bump'); return; }
     const a = img.getBoundingClientRect(), b = target.getBoundingClientRect();
