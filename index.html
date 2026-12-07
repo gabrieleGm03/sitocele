@@ -7,7 +7,7 @@
 <meta name="description" content="Miele artigianale della Garfagnana: acacia, millefiori, castagno e i prodotti dell'alveare.">
 <meta name="theme-color" content="#24150c">
 <link rel="icon" href="img/logo-mark.webp">
-<script src="fx.js?v=12"></script>
+<script src="fx.js?v=13"></script>
 <link rel="preload" as="image" href="img/home.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,14 +70,14 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
 <div class="bar" id="bar"></div>
 <header class="top" id="top">
   <a class="brand" href="#home"><img src="img/logo-mark.webp" alt="">Le Api di Sephora</a>
-  <nav class="nav" aria-label="Principale"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="shop.html?v=18">Shop</a><a href="#contatti">Contatti</a></nav>
-  <a class="cart" href="shop.html?v=18">Carrello (<span data-count>0</span>)</a>
+  <nav class="nav" aria-label="Principale"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="shop.html?v=19">Shop</a><a href="#contatti">Contatti</a></nav>
+  <a class="cart" href="shop.html?v=19">Carrello (<span data-count>0</span>)</a>
 </header>
 
 <style>
 .hero{position:relative;height:100svh;min-height:720px;overflow:hidden;background:var(--paper);color:var(--wax);display:grid;grid-template-rows:minmax(0,1fr) auto}
 .hero-ph{position:absolute;inset:0;overflow:hidden}
-.hero-ph img{width:100%;height:100%;object-fit:cover;object-position:60% 55%;animation:kb 24s ease-in-out infinite alternate;will-change:transform}
+.hero-ph img,.hero-ph video{width:100%;height:100%;object-fit:cover;object-position:60% 55%;display:block}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translateX(-1%)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(245,236,219,.9) 0%,rgba(245,236,219,.7) 30%,rgba(245,236,219,0) 55%),linear-gradient(0deg,rgba(245,236,219,.95) 0%,rgba(245,236,219,0) 26%);pointer-events:none}
 .hero-main{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:40px;padding:140px max(4vw,20px) 56px}
@@ -108,7 +108,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
 @media (max-width:900px){.hero-main{grid-template-columns:minmax(0,1fr);padding-top:120px}.pick{width:100%}.facts{grid-template-columns:minmax(0,1fr)}.down{display:none}}
 </style>
 <section class="hero" id="home">
-  <div class="hero-ph"><img src="img/home.webp" alt="Tre vasetti di miele su un tavolo di legno davanti a un muro di pietra"></div>
+  <div class="hero-ph"><video id="heroVid" src="img/home.mp4" poster="img/home-video.webp" autoplay muted loop playsinline preload="auto" aria-label="Tre vasetti di miele su un tavolo di legno, alla luce del mattino"></video></div>
   <div class="hero-main">
     <div class="hero-txt">
       <p class="kick">Miele artigianale della Garfagnana</p>
@@ -116,7 +116,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
       <p class="hero-lead">Il lavoro delle api, le fioriture della montagna e una cura tutta artigianale.</p>
       <div class="hero-cta">
         <a class="btn fill mag" href="#mieli">Scopri i mieli <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
-        <a class="btn line mag" href="shop.html?v=18">Vai allo shop</a>
+        <a class="btn line mag" href="shop.html?v=19">Vai allo shop</a>
       </div>
     </div>
   </div>
@@ -262,7 +262,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
   <div class="wrap">
     <div class="prods-head"><h2 class="rv">Dall'alveare alla tua tavola</h2><p class="rv">Una piccola selezione per conoscere i profumi della Garfagnana e i prodotti che nascono dall'alveare.</p></div>
     <div class="grid" id="grid"></div>
-    <div class="more"><p>Nello shop trovi anche propoli, polline, pappa reale fresca, Propoli Junior e Propoli Spray.</p><a class="btn line mag" href="shop.html?v=18">Vedi tutto lo shop</a></div>
+    <div class="more"><p>Nello shop trovi anche propoli, polline, pappa reale fresca, Propoli Junior e Propoli Spray.</p><a class="btn line mag" href="shop.html?v=19">Vedi tutto lo shop</a></div>
   </div>
 </section>
 
@@ -337,7 +337,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
     </div>
     <footer class="foot">
       <a class="fbrand" href="#home"><img src="img/logo-mark.webp" alt="">Le Api di Sephora</a>
-      <nav aria-label="Fondo pagina"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="#prodotti">Prodotti</a><a href="shop.html?v=18">Shop</a></nav>
+      <nav aria-label="Fondo pagina"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="#prodotti">Prodotti</a><a href="shop.html?v=19">Shop</a></nav>
       <p>Miele artigianale della Garfagnana<br>© 2026 Le Api di Sephora</p>
     </footer>
   </div>
@@ -379,7 +379,7 @@ $$('.notes .pr dt').forEach(d=>d.remove());
 $('#stage').insertAdjacentHTML('beforeend','<div class="j3d" aria-hidden="true"><div id="j3dHost"></div></div>');
 
 const prods=[['Miele','Acacia','Da 6,50 EUR','jar-acacia','#efe0a0'],['Miele','Millefiori','Da 6,00 EUR','jar-millefiori','#eab35a'],['Miele','Castagno','Da 7,00 EUR','jar-castagno','#c98a4a'],['Miele in favo','Acacia','Da 10,00 EUR','favo2','#e9c87a']];
-$('#grid').innerHTML=prods.map(p=>`<a class="card" href="shop.html?v=18#${p[3]==='favo2'?'favo':p[3].replace('jar-','')}" style="--tone:${p[4]}"><div class="ph${p[3]==='favo2'?' cov':''}"><img src="img/${p[3]}.webp" alt="${p[1]}"></div><div class="tx"><span><small>${p[0]}</small><strong>${p[1]}</strong></span><em>${p[2]}</em></div></a>`).join('');
+$('#grid').innerHTML=prods.map(p=>`<a class="card" href="shop.html?v=19#${p[3]==='favo2'?'favo':p[3].replace('jar-','')}" style="--tone:${p[4]}"><div class="ph${p[3]==='favo2'?' cov':''}"><img src="img/${p[3]}.webp" alt="${p[1]}"></div><div class="tx"><span><small>${p[0]}</small><strong>${p[1]}</strong></span><em>${p[2]}</em></div></a>`).join('');
 
 const words=['Castagno','Acacia','Millefiori','Propoli','Polline','Miele in favo','Pappa reale'];
 const seq=words.map(w=>`<span>${w}${HEX}</span>`).join('');
@@ -396,6 +396,8 @@ const fine=matchMedia('(pointer: fine)').matches;
 const loader=$('#loader');
 
 const hero=$('#home');
+const hv=$('#heroVid');
+if(hv){const sd=navigator.connection&&navigator.connection.saveData;if(rm||sd){hv.removeAttribute('autoplay');hv.pause()}else{new IntersectionObserver(e=>{e[0].isIntersecting?hv.play().catch(()=>{}):hv.pause()}).observe(hv)}}
 
 if(!window.gsap||rm){loader.style.display='none'}
 else{
