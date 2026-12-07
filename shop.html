@@ -1,390 +1,184 @@
-﻿<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Shop | Le Api di Sephora</title>
-    <meta
-      name="description"
-      content="Bottega online Le Api di Sephora: scopri la selezione artigianale della Garfagnana."
-    >
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    >
-    <link rel="icon" type="image/png" href="logo-sephora.png">
-    <link rel="stylesheet" href="styles.css?v=20260622-3">
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="index.html#home" aria-label="Torna alla home - Le Api di Sephora" title="Torna alla home">
-        <img src="logo-mark.png" alt="">
-        <span>Le Api di Sephora</span>
-      </a>
-      <nav class="site-nav" aria-label="Navigazione principale">
-        <a href="shop.html" aria-current="page">Shop</a>
-        <a href="index.html#storia">Storia</a>
-        <a href="#contatti">Contatti</a>
-      </nav>
-      <a class="header-action" href="checkout.html">Carrello (<span id="cartCount">0</span>)</a>
-    </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottega Le Api di Sephora</title>
+<meta name="description" content="La bottega online di Le Api di Sephora: mieli e prodotti dell'alveare della Garfagnana.">
+<link rel="icon" href="img/logo-mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+/* VOICE    bottega di paese ordinata: calma, chiara, prodotti in primo piano
+   IDEA     lo scaffale della bottega: vasetti in fila su ripiani color carta
+   PICTURE  le foto dei vasetti, grandi, ognuna sul colore del suo miele
+   COLOUR   carta #f5ecdb, inchiostro #24150c, ambra #a5560c per prezzi e azioni
+   TYPE     Cormorant Garamond + Inter
+   LAYOUT   titolo e filtri in alto, griglia a tre colonne, carrello a scomparsa da destra */
+.head{padding:70px 0 34px}
+.head-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,28em);gap:40px;align-items:end}
+.head h1{font-size:clamp(56px,7vw,104px);line-height:.92}
+.head h1 em{font-weight:500;color:var(--amber)}
+.head p{margin:0;opacity:.8;font-size:17px}
+.bar{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding:22px 0;margin-top:40px;border-block:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;font:500 14px var(--sans);color:var(--wax);cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.chips button:hover{border-color:var(--wax)}
+.chips button[aria-pressed=true]{background:var(--wax);border-color:var(--wax);color:var(--paper)}
+.tools{display:flex;gap:10px;align-items:center}
+.tools input,.tools select{height:42px;border:1px solid var(--line);border-radius:99px;background:var(--card);padding:0 16px;font:16px var(--sans);color:var(--wax)}
+.tools input{width:200px}
+.count{font-size:14px;opacity:.65;margin:22px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.pc{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(36,21,12,.06);animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.pc .ph{height:330px;background:color-mix(in srgb,var(--tone) 40%,#fbf6ec);display:flex;align-items:center;justify-content:center;padding:28px 30px 20px;overflow:hidden}
+.pc .ph img{height:100%;width:auto;max-width:100%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pc .ph.cov{padding:0}.pc .ph.cov img{width:100%;max-width:none;object-fit:cover}
+.pc .ph img.mk{width:42%;height:auto;opacity:.75}
+.pc:hover .ph img{transform:translateY(-6px) scale(1.03)}
+.pc .in{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pc small{font-size:13px;color:var(--amber);font-weight:600}
+.pc h2{font-size:30px;line-height:1.05}
+.pc p{margin:0;font-size:15px;opacity:.78}
+.sz{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.sz button{min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:none;font:500 14px var(--sans);color:var(--wax);cursor:pointer}
+.sz button[aria-pressed=true]{border-color:var(--wax);box-shadow:inset 0 0 0 1px var(--wax)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:6px}
+.buy .pr{font:600 26px/1 var(--serif);white-space:nowrap}
+.buy .act{display:flex;gap:8px;align-items:center}
+.addb{min-height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--wax);color:var(--paper);font:600 14px var(--sans);cursor:pointer;transition:background .25s}
+.addb:hover{background:var(--amber)}
+.addb.ok{background:#4d6b2f}
+.none{padding:60px 0;text-align:center;opacity:.7}
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(36,21,12,.35);opacity:0;pointer-events:none;transition:opacity .35s}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(440px,100vw);background:var(--paper);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s cubic-bezier(.7,0,.2,1),visibility 0s .45s;visibility:hidden}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.7,0,.2,1);box-shadow:-20px 0 60px rgba(36,21,12,.2)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:32px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font-size:22px;cursor:pointer;color:var(--wax)}
+.x:hover{background:var(--paper2)}
+.db{flex:1;overflow:auto;padding:0 26px}
+.db ul{list-style:none;margin:0;padding:0}
+.empty{padding:40px 0;opacity:.7}
+.df{padding:22px 26px 26px;border-top:1px solid var(--line);display:grid;gap:14px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font:600 28px var(--serif)}
+.tot span{font:500 15px var(--sans);opacity:.75}
+.df p{margin:0;font-size:14px;opacity:.65}
+.ask{background:var(--paper2);padding:80px 0;margin-top:90px}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
+.ask h2{font-size:clamp(36px,4vw,56px)}
+.ask p{margin:10px 0 0;opacity:.75}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.head-in{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}.tools{width:100%}.tools input{flex:1;width:auto}.ask .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><img src="img/logo-mark.webp" alt="">Le Api di Sephora</a>
+  <nav class="nav" aria-label="Principale"><a href="index.html#storia">Storia</a><a href="index.html#mieli">I mieli</a><a href="shop.html" aria-current="page">Shop</a><a href="index.html#contatti">Contatti</a></nav>
+  <button class="cart" type="button" id="openCart">Carrello <b data-count>0</b></button>
+</header>
 
-    <main>
-      <section class="shop-section" id="shop">
-        <div class="shop-layout">
-          <aside class="catalog-sidebar" aria-label="Strumenti shop">
-            <div class="shop-search">
-              <h2>Cerchi qualcosa?</h2>
-              <label class="sr-only" for="productSearch">Cerca prodotto</label>
-              <input id="productSearch" type="search" placeholder="Cerca" autocomplete="off">
-            </div>
-
-            <div class="shop-categories">
-              <h2>Prodotti della bottega</h2>
-              <button type="button" data-filter-category="all" class="is-active">Tutti i prodotti</button>
-              <button type="button" data-filter-category="Miele">Miele</button>
-              <button type="button" data-filter-category="Alveare">Prodotti dell'alveare</button>
-              <button type="button" data-filter-category="Miele in favo">Miele in favo</button>
-              <button type="button" data-filter-category="Propoli">Propoli</button>
-              <button type="button" data-filter-category="Pappa reale">Pappa reale</button>
-              <button type="button" data-filter-category="Polline">Polline</button>
-            </div>
-          </aside>
-
-          <div class="shop-main">
-            <div class="shop-toolbar">
-              <button class="filter-button" type="button">Filtro</button>
-              <p id="resultCount">Visualizzazione di 9 risultati</p>
-              <label class="sort-label">
-                <span class="sr-only">Ordinamento</span>
-                <select id="sortProducts">
-                  <option value="default">Ordinamento predefinito</option>
-                  <option value="price-asc">Prezzo crescente</option>
-                  <option value="price-desc">Prezzo decrescente</option>
-                  <option value="name-asc">Nome prodotto</option>
-                </select>
-              </label>
-            </div>
-
-            <div class="product-grid" aria-label="Prodotti acquistabili">
-              <!-- Prodotti dimostrativi: sostituire immagini, formati e prezzi con i dati definitivi prima del lancio. -->
-              <article class="product-card featured" data-product="Miele di Castagno" data-category="Miele" data-price-min="7.00" data-price-250="7.00" data-price-500="12.50">
-                <figure class="product-media" style="--focus: 18%;">
-                  <img src="home-sephora-wide.png" alt="Miele di Castagno" loading="lazy" decoding="async">
-                </figure>
-                <div class="product-info">
-                  <p class="product-kicker">Intenso</p>
-                  <h3>Miele di Castagno</h3>
-                  <p>Aromatico, ambrato e persistente. Ideale con formaggi stagionati e pane rustico.</p>
-                  <div class="price-row">
-                    <strong data-price-display>EUR 7,00</strong>
-                    <span>da 250 g</span>
-                  </div>
-                  <label class="select-label">
-                    Formato
-                    <select data-size>
-                      <option value="250">250 g</option>
-                      <option value="500">500 g</option>
-                    </select>
-                  </label>
-                  <div class="buy-row">
-                    <label>
-                      Qta
-                      <input data-qty type="number" min="1" max="24" value="1">
-                    </label>
-                    <button type="button" data-add>Aggiungi</button>
-                  </div>
-                </div>
-              </article>
-
-              <article class="product-card" data-product="Miele di Acacia" data-category="Miele" data-price-min="6.50" data-price-250="6.50" data-price-500="11.50">
-                <figure class="product-media" style="--focus: 38%;">
-                  <img src="home-sephora-wide.png" alt="Miele di Acacia" loading="lazy" decoding="async">
-                </figure>
-                <div class="product-info">
-                  <p class="product-kicker">Delicato</p>
-                  <h3>Miele di Acacia</h3>
-                  <p>Chiaro, fine e floreale. Perfetto con yogurt, formaggi freschi e tisane.</p>
-                  <div class="price-row">
-                    <strong data-price-display>EUR 6,50</strong>
-                    <span>da 250 g</span>
-                  </div>
-                  <label class="select-label">
-                    Formato
-                    <select data-size>
-                      <option value="250">250 g</option>
-                      <option value="500">500 g</option>
-                    </select>
-                  </label>
-                  <div class="buy-row">
-                    <label>
-                      Qta
-                      <input data-qty type="number" min="1" max="24" value="1">
-                    </label>
-                    <button type="button" data-add>Aggiungi</button>
-                  </div>
-                </div>
-              </article>
-
-              <article class="product-card" data-product="Miele Millefiori" data-category="Miele" data-price-min="6.00" data-price-250="6.00" data-price-500="10.50">
-                <figure class="product-media" style="--focus: 55%;">
-                  <img src="home-sephora-wide.png" alt="Miele Millefiori" loading="lazy" decoding="async">
-                </figure>
-                <div class="product-info">
-                  <p class="product-kicker">Profumato</p>
-                  <h3>Miele Millefiori</h3>
-                  <p>Equilibrato e solare, racconta la varieta delle fioriture di stagione.</p>
-                  <div class="price-row">
-                    <strong data-price-display>EUR 6,00</strong>
-                    <span>da 250 g</span>
-                  </div>
-                  <label class="select-label">
-                    Formato
-                    <select data-size>
-                      <option value="250">250 g</option>
-                      <option value="500">500 g</option>
-                    </select>
-                  </label>
-                  <div class="buy-row">
-                    <label>
-                      Qta
-                      <input data-qty type="number" min="1" max="24" value="1">
-                    </label>
-                    <button type="button" data-add>Aggiungi</button>
-                  </div>
-                </div>
-              </article>
-
-              <article class="product-card" data-product="Propoli" data-category="Propoli" data-price-min="5.50" data-price-50="5.50" data-price-100="9.00">
-                <figure class="product-media" style="--focus: 72%;">
-                  <img src="home-sephora-wide.png" alt="Propoli" loading="lazy" decoding="async">
-                </figure>
-                <div class="product-info">
-                  <p class="product-kicker">Balsamica</p>
-                  <h3>Propoli</h3>
-                  <p>Prodotto intenso e aromatico, perfetto per completare la linea artigianale.</p>
-                  <div class="price-row">
-                    <strong data-price-display>EUR 5,50</strong>
-                    <span>da 50 g</span>
-                  </div>
-                  <label class="select-label">
-                    Formato
-                    <select data-size>
-                      <option value="50">50 g</option>
-                      <option value="100">100 g</option>
-                    </select>
-                  </label>
-                  <div class="buy-row">
-                    <label>
-                      Qta
-                      <input data-qty type="number" min="1" max="24" value="1">
-                    </label>
-                    <button type="button" data-add>Aggiungi</button>
-                  </div>
-                </div>
-              </article>
-
-              <article class="product-card" data-product="Polline" data-category="Polline" data-price-min="6.50" data-price-125="6.50" data-price-250="12.00">
-                <figure class="product-media" style="--focus: 88%;">
-                  <img src="home-sephora-wide.png" alt="Polline" loading="lazy" decoding="async">
-                </figure>
-                <div class="product-info">
-                  <p class="product-kicker">Naturale</p>
-                  <h3>Polline</h3>
-                  <p>Granuli dorati, gusto fiorito.</p>
-                  <div class="price-row">
-                    <strong data-price-display>EUR 6,50</strong>
-                    <span>da 125 g</span>
-                  </div>
-                  <label class="select-label">
-                    Formato
-                    <select data-size>
-                      <option value="125">125 g</option>
-                      <option value="250">250 g</option>
-                    </select>
-                  </label>
-                  <div class="buy-row">
-                    <label>
-                      Qta
-                      <input data-qty type="number" min="1" max="24" value="1">
-                    </label>
-                    <button type="button" data-add>Aggiungi</button>
-                  </div>
-                </div>
-              </article>
-
-              <article class="product-card" data-product="Pappa Reale Biologica Italiana Fresca" data-category="Pappa reale" data-price-min="24.00" data-price-10="24.00">
-                <figure class="product-media" style="--focus: 12%;">
-                  <img src="home-sephora-wide.png" alt="Immagine provvisoria per Pappa Reale Biologica Italiana Fresca" loading="lazy" decoding="async">
-                </figure>
-                <div class="product-info">
-                  <p class="product-kicker">Integratori dell'alveare</p>
-                  <h3>Pappa Reale Biologica Italiana Fresca</h3>
-                  <p>Prodotto dimostrativo: descrizione e disponibilita saranno aggiornate con la linea definitiva.</p>
-                  <div class="price-row">
-                    <strong data-price-display>EUR 24,00</strong>
-                    <span>da 10 g</span>
-                  </div>
-                  <label class="select-label">
-                    Formato
-                    <select data-size>
-                      <option value="10">10 g</option>
-                    </select>
-                  </label>
-                  <div class="buy-row">
-                    <label>
-                      Qta
-                      <input data-qty type="number" min="1" max="24" value="1">
-                    </label>
-                    <button type="button" data-add>Aggiungi</button>
-                  </div>
-                </div>
-              </article>
-
-              <article class="product-card" data-product="Miele in Favo di Acacia" data-category="Miele in favo" data-price-min="10.00" data-price-200="10.00" data-price-400="18.00">
-                <figure class="product-media">
-                  <img src="apiary-story-placeholder.png" alt="Miele in favo di Acacia" loading="lazy" decoding="async">
-                </figure>
-                <div class="product-info">
-                  <p class="product-kicker">Miele in favo</p>
-                  <h3>Miele in Favo di Acacia</h3>
-                  <p>Prodotto dimostrativo: formati e caratteristiche saranno confermati con la linea definitiva.</p>
-                  <div class="price-row">
-                    <strong data-price-display>EUR 10,00</strong>
-                    <span>da 200 g</span>
-                  </div>
-                  <label class="select-label">
-                    Formato
-                    <select data-size>
-                      <option value="200">200 g</option>
-                      <option value="400">400 g</option>
-                    </select>
-                  </label>
-                  <div class="buy-row">
-                    <label>
-                      Qta
-                      <input data-qty type="number" min="1" max="24" value="1">
-                    </label>
-                    <button type="button" data-add>Aggiungi</button>
-                  </div>
-                </div>
-              </article>
-
-              <article class="product-card" data-product="Propoli Junior" data-category="Propoli" data-price-min="12.00" data-price-20="12.00">
-                <figure class="product-media" style="--focus: 75%;">
-                  <img src="home-sephora-wide.png" alt="Immagine provvisoria per Propoli Junior" loading="lazy" decoding="async">
-                </figure>
-                <div class="product-info">
-                  <p class="product-kicker">Integratori dell'alveare</p>
-                  <h3>Propoli Junior</h3>
-                  <p>Prodotto dimostrativo: composizione, eta consigliata e disponibilita saranno definite in seguito.</p>
-                  <div class="price-row">
-                    <strong data-price-display>EUR 12,00</strong>
-                    <span>da 20 ml</span>
-                  </div>
-                  <label class="select-label">
-                    Formato
-                    <select data-size>
-                      <option value="20">20 ml</option>
-                    </select>
-                  </label>
-                  <div class="buy-row">
-                    <label>
-                      Qta
-                      <input data-qty type="number" min="1" max="24" value="1">
-                    </label>
-                    <button type="button" data-add>Aggiungi</button>
-                  </div>
-                </div>
-              </article>
-
-              <article class="product-card" data-product="Propoli Spray" data-category="Propoli" data-price-min="12.00" data-price-20="12.00">
-                <figure class="product-media" style="--focus: 78%;">
-                  <img src="home-sephora-wide.png" alt="Immagine provvisoria per Propoli Spray" loading="lazy" decoding="async">
-                </figure>
-                <div class="product-info">
-                  <p class="product-kicker">Integratori dell'alveare</p>
-                  <h3>Propoli Spray</h3>
-                  <p>Prodotto dimostrativo: composizione, modalita d'uso e disponibilita saranno definite in seguito.</p>
-                  <div class="price-row">
-                    <strong data-price-display>EUR 12,00</strong>
-                    <span>da 20 ml</span>
-                  </div>
-                  <label class="select-label">
-                    Formato
-                    <select data-size>
-                      <option value="20">20 ml</option>
-                    </select>
-                  </label>
-                  <div class="buy-row">
-                    <label>
-                      Qta
-                      <input data-qty type="number" min="1" max="24" value="1">
-                    </label>
-                    <button type="button" data-add>Aggiungi</button>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="contact-section" id="contatti">
-        <div class="contact-copy">
-          <p class="eyebrow">Assistenza</p>
-          <h2>Hai una domanda?</h2>
-          <p>
-            Per informazioni su prodotti, disponibilita o richieste particolari,
-            scrivici: ti risponderemo appena possibile.
-          </p>
-        </div>
-        <form class="contact-form" action="mailto:info@leapidisephora.it" method="post" enctype="text/plain">
-          <label>
-            Nome
-            <input type="text" name="nome" autocomplete="name" required>
-          </label>
-          <label>
-            Email
-            <input type="email" name="email" autocomplete="email" required>
-          </label>
-          <label>
-            Messaggio
-            <textarea name="messaggio" rows="6" required></textarea>
-          </label>
-          <button type="submit">Invia messaggio</button>
-        </form>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-brand">
-        <img src="logo-sephora.png" alt="Le Api di Sephora" loading="lazy" decoding="async">
-        <div class="footer-brand-copy">
-          <p>Miele artigianale della Garfagnana</p>
-          <a href="mailto:info@leapidisephora.it">info@leapidisephora.it</a>
+<main>
+  <section class="head">
+    <div class="wrap">
+      <div class="head-in">
+        <h1>La <em>bottega</em></h1>
+        <p>Mieli e prodotti dell'alveare della Garfagnana. Scegli formato e quantità: ti confermiamo disponibilità e consegna prima dell'ordine.</p>
+      </div>
+      <div class="bar">
+        <div class="chips" id="chips" role="group" aria-label="Categorie"></div>
+        <div class="tools">
+          <label class="sr" for="q" hidden>Cerca</label>
+          <input id="q" type="search" placeholder="Cerca un prodotto" autocomplete="off" aria-label="Cerca un prodotto">
+          <select id="sort" aria-label="Ordina">
+            <option value="def">In evidenza</option>
+            <option value="pa">Prezzo crescente</option>
+            <option value="pd">Prezzo decrescente</option>
+            <option value="nm">Nome</option>
+          </select>
         </div>
       </div>
-      <div class="footer-actions">
-        <nav class="footer-nav" aria-label="Navigazione a fondo pagina">
-          <a href="index.html#home">Home</a>
-          <a href="index.html#storia">Storia</a>
-          <a href="#contatti">Contatti</a>
-        </nav>
-        <div class="footer-socials" aria-label="Social">
-          <a class="social-link" href="https://www.instagram.com/leapidisephora/" target="_blank" rel="noopener noreferrer" aria-label="Segui Le Api di Sephora su Instagram" title="Instagram">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <circle cx="12" cy="12" r="4"></circle>
-              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"></circle>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </footer>
-    <script src="script.js?v=20260622-2" defer></script>
-  </body>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="ask" aria-labelledby="askT">
+    <div class="wrap">
+      <div><h2 id="askT">Hai un dubbio su un prodotto?</h2><p>Scrivici a info@leapidisephora.it: ti rispondiamo prima che tu ordini.</p></div>
+      <a class="btn" href="mailto:info@leapidisephora.it">Scrivici via email</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="img/logo.webp" alt="Le Api di Sephora">
+    <nav aria-label="Fondo pagina"><a href="index.html">Home</a><a href="index.html#storia">Storia</a><a href="shop.html">Shop</a><a href="checkout.html">Richiesta d'ordine</a></nav>
+    <p>Miele artigianale della Garfagnana<br>© 2026 Le Api di Sephora</p>
+  </div>
+</footer>
+
+<div id="dw">
+  <div class="scrim" data-close></div>
+  <aside class="drawer" aria-label="Carrello" role="dialog" aria-modal="true">
+    <div class="dh"><h2>Il tuo carrello</h2><button class="x" type="button" data-close aria-label="Chiudi">×</button></div>
+    <div class="db"><ul id="lines"></ul><p class="empty" id="empty">Il carrello è vuoto.</p></div>
+    <div class="df" id="df">
+      <div class="tot"><span>Totale prodotti</span><b id="tot">0,00 EUR</b></div>
+      <p>Il costo della consegna ti viene comunicato prima della conferma.</p>
+      <a class="btn fill" href="checkout.html">Procedi con la richiesta</a>
+    </div>
+  </aside>
+</div>
+
+<script src="cart.js"></script>
+<script>
+{
+const S=window.SEPHORA,$=s=>document.querySelector(s);
+const cats=['Tutti',...new Set(S.products.map(p=>p.cat))];
+let cat='Tutti',q='',sort='def';
+const sel={};S.products.forEach(p=>sel[p.id]=p.sizes[0][0]);
+$('#chips').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${S.esc(c)}">${S.esc(c)}</button>`).join('');
+try{const u=new URLSearchParams(location.search).get('categoria');if(u&&cats.includes(u))cat=u}catch(e){}
+const pr=p=>p.sizes.find(z=>z[0]===sel[p.id])[1];
+const render=()=>{
+  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));
+  let list=S.products.filter(p=>(cat==='Tutti'||p.cat===cat)&&(p.name+' '+p.desc+' '+p.cat).toLowerCase().includes(q));
+  if(sort==='pa')list=[...list].sort((a,b)=>a.sizes[0][1]-b.sizes[0][1]);
+  if(sort==='pd')list=[...list].sort((a,b)=>b.sizes[0][1]-a.sizes[0][1]);
+  if(sort==='nm')list=[...list].sort((a,b)=>a.name.localeCompare(b.name,'it'));
+  $('#count').textContent=list.length===1?'1 prodotto':list.length+' prodotti';
+  $('#grid').innerHTML=list.length?list.map((p,i)=>`<article class="pc" style="--tone:${p.tone};animation-delay:${Math.min(i,8)*45}ms" data-id="${p.id}">
+    <div class="ph${p.cover?' cov':''}">${p.img?`<img src="${p.img}" alt="${S.esc(p.name)}">`:`<img class="mk" src="img/logo-mark.webp" alt="">`}</div>
+    <div class="in"><small>${S.esc(p.kick)}</small><h2>${S.esc(p.name)}</h2><p>${S.esc(p.desc)}</p>
+    <div class="sz" role="group" aria-label="Formato">${p.sizes.map(z=>`<button type="button" data-s="${S.esc(z[0])}" aria-pressed="${z[0]===sel[p.id]}">${S.esc(z[0])}</button>`).join('')}</div>
+    <div class="buy"><span class="pr">${S.eur(pr(p))}</span><span class="act"><button class="addb" type="button" data-add>Aggiungi</button></span></div></div></article>`).join(''):'<p class="none">Nessun prodotto trovato.</p>';
+};
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;render()});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+$('#sort').addEventListener('change',e=>{sort=e.target.value;render()});
+$('#grid').addEventListener('click',e=>{
+  const card=e.target.closest('.pc');if(!card)return;const id=card.dataset.id;
+  const s=e.target.closest('[data-s]');
+  if(s){sel[id]=s.dataset.s;card.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b===s));card.querySelector('.pr').textContent=S.eur(pr(S.find(id)));return}
+  const a=e.target.closest('[data-add]');
+  if(a){S.add(id,sel[id],1);a.textContent='Aggiunto';a.classList.add('ok');setTimeout(()=>{a.textContent='Aggiungi';a.classList.remove('ok')},1400);openD()}
+});
+const dw=$('#dw');
+const openD=()=>{document.body.classList.add('open');setTimeout(()=>dw.querySelector('.x').focus(),50)};
+const closeD=()=>document.body.classList.remove('open');
+$('#openCart').addEventListener('click',openD);
+dw.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeD();const d=e.target.closest('[data-d]');if(d){const k=+d.closest('.ln').dataset.k;S.setQty(k,S.items[k].qty+ +d.dataset.d)}});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+S.onChange(()=>{$('#lines').innerHTML=S.lines();$('#empty').hidden=S.items.length>0;$('#df').hidden=!S.items.length;$('#tot').textContent=S.eur(S.total())});
+S.bindCount();
+render();
+}
+</script>
+</body>
 </html>
-

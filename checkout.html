@@ -1,196 +1,163 @@
-﻿<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Checkout | Le Api di Sephora</title>
-    <meta
-      name="description"
-      content="Completa la richiesta d'ordine di Le Api di Sephora."
-    >
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    >
-    <link rel="icon" type="image/png" href="logo-sephora.png">
-    <link rel="stylesheet" href="styles.css?v=20260622-3">
-  </head>
-  <body class="checkout-body">
-    <header class="site-header">
-      <a class="brand" href="index.html#home" aria-label="Torna alla home - Le Api di Sephora" title="Torna alla home">
-        <img src="logo-mark.png" alt="">
-        <span>Le Api di Sephora</span>
-      </a>
-      <nav class="site-nav" aria-label="Navigazione principale">
-        <a href="shop.html">Shop</a>
-        <a href="index.html#storia">Storia</a>
-        <a href="index.html#contatti">Contatti</a>
-      </nav>
-      <a class="header-action" href="checkout.html">Carrello (<span id="cartCount">0</span>)</a>
-    </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Richiesta d'ordine</title>
+<meta name="description" content="Completa la richiesta d'ordine per i prodotti Le Api di Sephora.">
+<link rel="icon" href="img/logo-mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+/* VOICE    modulo calmo e chiaro, una colonna, niente distrazioni
+   IDEA     il foglio d'ordine della bottega con lo scontrino accanto
+   PICTURE  il riepilogo con i vasetti scelti, sempre visibile a destra
+   COLOUR   carta, inchiostro, ambra per le azioni
+   TYPE     Cormorant Garamond + Inter
+   LAYOUT   modulo a sinistra, riepilogo fisso a destra; su telefono il riepilogo va sopra */
+.ck{padding:64px 0 0}
+.ck h1{font-size:clamp(48px,5.6vw,84px);line-height:.95}
+.ck h1 em{font-weight:500;color:var(--amber)}
+.ck .lead{max-width:36em;opacity:.8;margin:18px 0 44px;font-size:17px}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:start}
+fieldset{border:0;margin:0 0 34px;padding:0}
+legend{font:600 28px var(--serif);margin-bottom:16px;padding:0}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.row.three{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr) minmax(0,.6fr)}
+label.f{display:grid;gap:6px;font-size:14px;font-weight:500}
+label.f input,label.f textarea{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font:16px var(--sans);color:var(--wax)}
+label.f textarea{height:auto;padding:12px 14px;resize:vertical}
+label.f input:focus,label.f textarea:focus{border-color:var(--wax);outline:none}
+.opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.opt label{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer}
+.opt label:has(input:checked){border-color:var(--wax);box-shadow:inset 0 0 0 1px var(--wax)}
+.opt input{margin-top:4px;accent-color:var(--wax);width:18px;height:18px}
+.opt strong{display:block}.opt small{opacity:.7;font-size:14px}
+.cons{display:flex;gap:12px;align-items:flex-start;font-size:15px;margin:6px 0 22px}
+.cons input{width:20px;height:20px;margin-top:2px;accent-color:var(--wax);flex:none}
+.note{font-size:14px;opacity:.65;margin:14px 0 0}
+.sum{position:sticky;top:96px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.sum h2{font-size:30px;margin-bottom:6px}
+.sum ul{list-style:none;margin:0;padding:0}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;font:600 28px var(--serif)}
+.sum .tot span{font:500 15px var(--sans);opacity:.75}
+.sum p{font-size:14px;opacity:.65;margin:8px 0 0}
+.sum .edit{display:inline-block;margin-top:14px;font-size:14px}
+.emp{padding:20px 0}
+.done{max-width:720px;padding:20px 0 0}
+.done h2{font-size:clamp(40px,4.6vw,64px);margin-bottom:16px}
+.done pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;font:14px/1.6 var(--sans);max-height:340px;overflow:auto}
+.done .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.err{color:#9b2c12;font-size:14px;margin:0 0 14px}
+@media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.sum{position:static;order:-1}}
+@media (max-width:560px){.row,.row.three,.opt{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><img src="img/logo-mark.webp" alt="">Le Api di Sephora</a>
+  <nav class="nav" aria-label="Principale"><a href="index.html#storia">Storia</a><a href="index.html#mieli">I mieli</a><a href="shop.html">Shop</a><a href="index.html#contatti">Contatti</a></nav>
+  <a class="cart" href="shop.html">Carrello <b data-count>0</b></a>
+</header>
 
-    <main>
-      <section class="checkout-section" aria-labelledby="checkout-title">
-        <div class="checkout-intro">
-          <p class="eyebrow">La tua selezione</p>
-          <h1 id="checkout-title">Completa la richiesta d'ordine</h1>
-          <p>Raccogliamo i tuoi dati e la preferenza di consegna. Ti contatteremo prima di rendere l'ordine definitivo.</p>
-        </div>
+<main class="ck">
+  <div class="wrap">
+    <h1>Richiesta <em>d'ordine</em></h1>
+    <p class="lead">Lasciaci i tuoi dati e come preferisci ricevere i prodotti. Ti contattiamo per confermare disponibilità, consegna e totale prima che l'ordine diventi definitivo.</p>
 
-        <div class="checkout-layout" id="checkoutStage">
-          <form class="checkout-form" id="checkoutForm">
-            <section class="checkout-form-section" aria-labelledby="customer-title">
-              <div class="checkout-section-heading">
-                <span>01</span>
-                <h2 id="customer-title">I tuoi dati</h2>
-              </div>
-              <div class="form-grid form-grid-two">
-                <label>
-                  Nome
-                  <input type="text" name="firstName" autocomplete="given-name" required>
-                </label>
-                <label>
-                  Cognome
-                  <input type="text" name="lastName" autocomplete="family-name" required>
-                </label>
-              </div>
-              <div class="form-grid form-grid-two">
-                <label>
-                  Email
-                  <input type="email" name="email" autocomplete="email" required>
-                </label>
-                <label>
-                  Telefono
-                  <input type="tel" name="phone" autocomplete="tel" required>
-                </label>
-              </div>
-            </section>
-
-            <section class="checkout-form-section" aria-labelledby="delivery-title">
-              <div class="checkout-section-heading">
-                <span>02</span>
-                <h2 id="delivery-title">Consegna</h2>
-              </div>
-              <div class="delivery-options" role="radiogroup" aria-label="Modalita di consegna">
-                <label class="delivery-option">
-                  <input type="radio" name="delivery" value="Spedizione" checked>
-                  <span>
-                    <strong>Spedizione</strong>
-                    <small>Indica l'indirizzo a cui desideri ricevere l'ordine.</small>
-                  </span>
-                </label>
-                <label class="delivery-option">
-                  <input type="radio" name="delivery" value="Ritiro da concordare">
-                  <span>
-                    <strong>Ritiro da concordare</strong>
-                    <small>Ti ricontatteremo per definire luogo e disponibilita.</small>
-                  </span>
-                </label>
-              </div>
-
-              <div class="shipping-fields" id="shippingFields">
-                <div class="form-grid">
-                  <label>
-                    Indirizzo
-                    <input type="text" name="address" autocomplete="street-address" required>
-                  </label>
-                </div>
-                <div class="form-grid form-grid-three">
-                  <label>
-                    CAP
-                    <input type="text" name="postalCode" inputmode="numeric" autocomplete="postal-code" required>
-                  </label>
-                  <label>
-                    Citta
-                    <input type="text" name="city" autocomplete="address-level2" required>
-                  </label>
-                  <label>
-                    Provincia
-                    <input type="text" name="province" autocomplete="address-level1" required>
-                  </label>
-                </div>
-              </div>
-            </section>
-
-            <section class="checkout-form-section" aria-labelledby="notes-title">
-              <div class="checkout-section-heading">
-                <span>03</span>
-                <h2 id="notes-title">Note per l'ordine</h2>
-              </div>
-              <label>
-                Note facoltative
-                <textarea name="notes" rows="4" placeholder="Esigenze di consegna, informazioni utili o richieste particolari"></textarea>
-              </label>
-              <label class="consent-label">
-                <input type="checkbox" name="privacy" required>
-                <span>Acconsento all'uso dei miei dati per rispondere a questa richiesta d'ordine.</span>
-              </label>
-            </section>
-
-            <button class="submit-order-button" type="submit">Prepara email d'ordine</button>
-            <p class="checkout-disclaimer">In questa versione di prova non viene effettuato alcun pagamento online.</p>
-          </form>
-
-          <aside class="checkout-summary" aria-labelledby="summary-title">
-            <div class="checkout-summary-heading">
-              <p class="eyebrow">Riepilogo</p>
-              <h2 id="summary-title">Il tuo ordine</h2>
-              <a href="shop.html#carrello">Modifica carrello</a>
+    <div class="cols" id="stage">
+      <form id="form" novalidate>
+        <fieldset>
+          <legend>I tuoi dati</legend>
+          <div class="row">
+            <label class="f">Nome<input id="firstName" name="firstName" autocomplete="given-name" required></label>
+            <label class="f">Cognome<input id="lastName" name="lastName" autocomplete="family-name" required></label>
+          </div>
+          <div class="row">
+            <label class="f">Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+            <label class="f">Telefono<input id="phone" name="phone" type="tel" autocomplete="tel" required></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Consegna</legend>
+          <div class="opt">
+            <label><input type="radio" name="delivery" value="Spedizione" checked><span><strong>Spedizione</strong><small>Il costo ti viene comunicato prima della conferma</small></span></label>
+            <label><input type="radio" name="delivery" value="Ritiro da concordare"><span><strong>Ritiro</strong><small>Luogo e orario da concordare insieme</small></span></label>
+          </div>
+          <div id="addr">
+            <label class="f" style="margin-bottom:14px">Indirizzo<input id="address" name="address" autocomplete="street-address" required></label>
+            <div class="row three">
+              <label class="f">CAP<input id="postalCode" name="postalCode" inputmode="numeric" autocomplete="postal-code" required></label>
+              <label class="f">Città<input id="city" name="city" autocomplete="address-level2" required></label>
+              <label class="f">Provincia<input id="province" name="province" autocomplete="address-level1" required></label>
             </div>
-            <div class="checkout-empty" id="checkoutEmpty" hidden>
-              <p>Il carrello e vuoto.</p>
-              <a class="secondary-link" href="shop.html">Torna allo shop</a>
-            </div>
-            <div id="checkoutContent">
-              <div class="checkout-items" id="checkoutItems" aria-live="polite"></div>
-              <div class="checkout-totals">
-                <div>
-                  <span>Totale prodotti</span>
-                  <strong id="checkoutSubtotal">EUR 0,00</strong>
-                </div>
-                <p>Il costo della consegna viene comunicato prima della conferma.</p>
-              </div>
-            </div>
-          </aside>
-        </div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Note</legend>
+          <label class="f"><span class="sr" hidden>Note</span><textarea id="notes" name="notes" rows="4" placeholder="Esigenze di consegna, informazioni utili o richieste particolari"></textarea></label>
+        </fieldset>
+        <label class="cons"><input type="checkbox" id="privacy" name="privacy" required><span>Acconsento al trattamento dei miei dati per essere ricontattato riguardo a questa richiesta.</span></label>
+        <p class="err" id="err" hidden></p>
+        <button class="btn fill" type="submit">Invia la richiesta</button>
+        <p class="note">Nessun pagamento online: ti contattiamo noi per confermare.</p>
+      </form>
 
-        <section class="checkout-success" id="checkoutSuccess" hidden aria-live="polite">
-          <p class="eyebrow">Richiesta pronta</p>
-          <h2>Il riepilogo e pronto per essere inviato.</h2>
-          <p>Abbiamo aperto il tuo programma email con i dettagli dell'ordine. Invia il messaggio per ricevere la conferma di disponibilita.</p>
-          <a class="primary-link" href="shop.html">Torna allo shop</a>
-        </section>
-      </section>
-    </main>
+      <aside class="sum" aria-labelledby="sumT">
+        <h2 id="sumT">Il tuo ordine</h2>
+        <ul id="lines"></ul>
+        <p class="emp" id="emp" hidden>Il carrello è vuoto. <a href="shop.html">Torna alla bottega</a></p>
+        <div id="totBox"><div class="tot"><span>Totale prodotti</span><b id="tot">0,00 EUR</b></div><p>Consegna esclusa, comunicata prima della conferma.</p></div>
+        <a class="edit" href="shop.html">Aggiungi altri prodotti</a>
+      </aside>
+    </div>
 
-    <footer class="site-footer">
-      <div class="footer-brand">
-        <img src="logo-sephora.png" alt="Le Api di Sephora" loading="lazy" decoding="async">
-        <div class="footer-brand-copy">
-          <p>Miele artigianale della Garfagnana</p>
-          <a href="mailto:info@leapidisephora.it">info@leapidisephora.it</a>
-        </div>
-      </div>
-      <div class="footer-actions">
-        <nav class="footer-nav" aria-label="Navigazione a fondo pagina">
-          <a href="index.html#home">Home</a>
-          <a href="shop.html">Shop</a>
-          <a href="index.html#storia">Storia</a>
-        </nav>
-        <div class="footer-socials" aria-label="Social">
-          <a class="social-link" href="https://www.instagram.com/leapidisephora/" target="_blank" rel="noopener noreferrer" aria-label="Segui Le Api di Sephora su Instagram" title="Instagram">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <circle cx="12" cy="12" r="4"></circle>
-              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"></circle>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </footer>
-    <script src="script.js?v=20260622-2" defer></script>
-  </body>
+    <section class="done" id="done" hidden aria-live="polite">
+      <h2>Richiesta pronta</h2>
+      <p>Abbiamo preparato il messaggio con tutti i dettagli e aperto il tuo programma di posta: invialo a info@leapidisephora.it per ricevere la conferma di disponibilità. Se il programma non si è aperto, copia il riepilogo qui sotto e mandalo per email.</p>
+      <pre id="mail"></pre>
+      <div class="acts"><button class="btn fill" type="button" id="copy">Copia il riepilogo</button><a class="btn" href="shop.html">Torna alla bottega</a></div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="img/logo.webp" alt="Le Api di Sephora">
+    <nav aria-label="Fondo pagina"><a href="index.html">Home</a><a href="index.html#storia">Storia</a><a href="shop.html">Shop</a><a href="checkout.html">Richiesta d'ordine</a></nav>
+    <p>Miele artigianale della Garfagnana<br>© 2026 Le Api di Sephora</p>
+  </div>
+</footer>
+
+<script src="cart.js"></script>
+<script>
+{
+const S=window.SEPHORA,$=s=>document.querySelector(s),form=$('#form');
+const addrIds=['address','postalCode','city','province'];
+const syncAddr=()=>{const ship=form.delivery.value==='Spedizione';$('#addr').hidden=!ship;addrIds.forEach(id=>$('#'+id).required=ship)};
+form.addEventListener('change',e=>{if(e.target.name==='delivery')syncAddr()});
+$('#lines').addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d){const k=+d.closest('.ln').dataset.k;S.setQty(k,S.items[k].qty+ +d.dataset.d)}});
+S.onChange(()=>{$('#lines').innerHTML=S.lines();const has=S.items.length>0;$('#emp').hidden=has;$('#totBox').hidden=!has;$('#tot').textContent=S.eur(S.total())});
+S.bindCount();syncAddr();
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const err=$('#err');
+  if(!S.items.length){err.textContent='Il carrello è vuoto: aggiungi almeno un prodotto dalla bottega.';err.hidden=false;return}
+  const bad=[...form.querySelectorAll('[required]')].find(i=>i.type==='checkbox'?!i.checked:!i.checkValidity()||!i.value.trim());
+  if(bad){err.textContent=bad.type==='checkbox'?'Serve il consenso per poterti ricontattare.':'Controlla il campo evidenziato: '+(bad.closest('label').firstChild.textContent.trim()||'campo obbligatorio')+'.';err.hidden=false;bad.focus();return}
+  err.hidden=true;
+  const f=new FormData(form),v=k=>(f.get(k)||'').toString().trim();
+  const body=["Nuova richiesta d'ordine","",`Cliente: ${v('firstName')} ${v('lastName')}`,`Email: ${v('email')}`,`Telefono: ${v('phone')}`,"",`Consegna: ${v('delivery')}`,
+    ...(v('delivery')==='Spedizione'?[`Indirizzo: ${v('address')}, ${v('postalCode')} ${v('city')} (${v('province')})`]:[]),"","Prodotti:",
+    ...S.items.map(i=>`- ${S.find(i.id).name}, ${i.size} x ${i.qty}: ${S.eur(S.price(i)*i.qty)}`),"",`Totale prodotti: ${S.eur(S.total())}`,"",`Note: ${v('notes')||'Nessuna'}`].join('\n');
+  $('#mail').textContent=body;$('#stage').hidden=true;$('#done').hidden=false;window.scrollTo(0,0);
+  const subj=`Richiesta d'ordine - ${v('firstName')} ${v('lastName')}`;
+  try{location.href=`mailto:info@leapidisephora.it?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`}catch(x){}
+});
+$('#copy').addEventListener('click',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText($('#mail').textContent);b.textContent='Copiato'}catch(x){b.textContent='Seleziona il testo e copialo'}});
+}
+</script>
+</body>
 </html>
-
