@@ -49,7 +49,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
 .bar{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--honey);transform-origin:0 50%;transform:scaleX(0);z-index:60}
 .top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px max(4vw,20px);color:var(--wax);transition:transform .5s cubic-bezier(.7,0,.2,1),background .4s,padding .4s}
 :root:not(.fx) .top{position:absolute}
-.top.solid{background:rgba(36,21,12,.94);padding-block:12px;color:var(--paper)}
+.top{background:rgba(245,236,219,.9);border-bottom:1px solid rgba(36,21,12,.1);padding-block:14px}
+.top.solid{background:rgba(36,21,12,.94);border-bottom-color:transparent;padding-block:12px;color:var(--paper)}
+.top .cart{display:inline-flex;align-items:center;gap:10px;padding:8px 10px 8px 18px}
+.top .cart b{min-width:24px;height:24px;border-radius:12px;background:var(--wax);color:var(--paper);font:600 13px/24px var(--sans);text-align:center;padding:0 6px}
+.top .cart:hover b{background:var(--honey);color:var(--wax)}
+.top.solid .cart b{background:var(--honey);color:var(--wax)}
 .top.hide{transform:translateY(-110%)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 24px/1 var(--serif)}
 .brand img{width:44px;height:44px}
@@ -70,8 +75,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
 <div class="bar" id="bar"></div>
 <header class="top" id="top">
   <a class="brand" href="#home"><img src="img/logo-mark.webp" alt="">Le Api di Sephora</a>
-  <nav class="nav" aria-label="Principale"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="shop.html?v=21">Shop</a><a href="#contatti">Contatti</a></nav>
-  <a class="cart" href="shop.html?v=21">Carrello (<span data-count>0</span>)</a>
+  <nav class="nav" aria-label="Principale"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="shop.html?v=22">Shop</a><a href="#contatti">Contatti</a></nav>
+  <a class="cart" href="shop.html?v=22">Carrello <b data-count>0</b></a>
 </header>
 
 <style>
@@ -116,7 +121,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
       <p class="hero-lead">Il lavoro delle api, le fioriture della montagna e una cura tutta artigianale.</p>
       <div class="hero-cta">
         <a class="btn fill mag" href="#mieli">Scopri i mieli <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
-        <a class="btn line mag" href="shop.html?v=21">Vai allo shop</a>
+        <a class="btn line mag" href="shop.html?v=22">Vai allo shop</a>
       </div>
     </div>
   </div>
@@ -266,7 +271,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
   <div class="wrap">
     <div class="prods-head"><h2 class="rv">Dall'alveare alla tua tavola</h2><p class="rv">Una piccola selezione per conoscere i profumi della Garfagnana e i prodotti che nascono dall'alveare.</p></div>
     <div class="grid" id="grid"></div>
-    <div class="more"><p>Nello shop trovi anche propoli, polline, pappa reale fresca, Propoli Junior e Propoli Spray.</p><a class="btn line mag" href="shop.html?v=21">Vedi tutto lo shop</a></div>
+    <div class="more"><p>Nello shop trovi anche propoli, polline, pappa reale fresca, Propoli Junior e Propoli Spray.</p><a class="btn line mag" href="shop.html?v=22">Vedi tutto lo shop</a></div>
   </div>
 </section>
 
@@ -341,7 +346,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
     </div>
     <footer class="foot">
       <a class="fbrand" href="#home"><img src="img/logo-mark.webp" alt="">Le Api di Sephora</a>
-      <nav aria-label="Fondo pagina"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="#prodotti">Prodotti</a><a href="shop.html?v=21">Shop</a></nav>
+      <nav aria-label="Fondo pagina"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="#prodotti">Prodotti</a><a href="shop.html?v=22">Shop</a></nav>
       <p>Miele artigianale della Garfagnana<br>© 2026 Le Api di Sephora</p>
     </footer>
   </div>
@@ -383,7 +388,7 @@ $$('.notes .pr dt').forEach(d=>d.remove());
 $('#stage').insertAdjacentHTML('beforeend','<div class="j3d" aria-hidden="true"><div id="j3dHost"></div></div>');
 
 const prods=[['Miele','Acacia','Da 6,50 EUR','jar-acacia','#efe0a0'],['Miele','Millefiori','Da 6,00 EUR','jar-millefiori','#eab35a'],['Miele','Castagno','Da 7,00 EUR','jar-castagno','#c98a4a'],['Miele in favo','Acacia','Da 10,00 EUR','favo2','#e9c87a']];
-$('#grid').innerHTML=prods.map(p=>`<a class="card" href="shop.html?v=21#${p[3]==='favo2'?'favo':p[3].replace('jar-','')}" style="--tone:${p[4]}"><div class="ph${p[3]==='favo2'?' cov':''}"><img src="img/${p[3]}.webp" alt="${p[1]}"></div><div class="tx"><span><small>${p[0]}</small><strong>${p[1]}</strong></span><em>${p[2]}</em></div></a>`).join('');
+$('#grid').innerHTML=prods.map(p=>`<a class="card" href="shop.html?v=22#${p[3]==='favo2'?'favo':p[3].replace('jar-','')}" style="--tone:${p[4]}"><div class="ph${p[3]==='favo2'?' cov':''}"><img src="img/${p[3]}.webp" alt="${p[1]}"></div><div class="tx"><span><small>${p[0]}</small><strong>${p[1]}</strong></span><em>${p[2]}</em></div></a>`).join('');
 
 const words=['Castagno','Acacia','Millefiori','Propoli','Polline','Miele in favo','Pappa reale'];
 const seq=words.map(w=>`<span>${w}${HEX}</span>`).join('');
