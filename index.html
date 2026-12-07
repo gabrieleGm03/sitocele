@@ -461,36 +461,33 @@ else{
 
   /* tre mieli in stile Apple */
   const sec=$('#mieli');sec.classList.add('pin');
-  const runway=document.createElement('div');
-  sec.before(runway);
-  runway.append(sec);
-  runway.style.minHeight='calc(100vh + 170vh)';
-  sec.style.minHeight='100vh';
-  sec.style.position='sticky';
-  sec.style.top='0';
-  const hs=[...sec.querySelectorAll('.hon')],dots=[...sec.querySelectorAll('#dots i')];
-  let shown=-1;
-  function showHoney(){
-    const distance=Math.max(1,runway.offsetHeight-sec.offsetHeight);
-    const progress=Math.max(0,Math.min(1,-runway.getBoundingClientRect().top/distance));
-    const index=Math.min(hs.length-1,Math.floor(progress*hs.length));
-    if(index===shown)return;
-    shown=index;
-    hs.forEach((h,i)=>{h.style.visibility=i===index?'visible':'hidden'});
-    dots.forEach((dot,i)=>dot.classList.toggle('on',i===index));
-    sec.style.backgroundColor=hs[index].dataset.bg;
-    sec.style.color=hs[index].dataset.ink;
-    sec.classList.toggle('dark',index===2);
-  }
-  sec.style.transition='background-color .3s ease, color .25s ease';
-  window.addEventListener('scroll',showHoney,{passive:true});
-  window.addEventListener('resize',showHoney,{passive:true});
-  showHoney();
+  const jar3=null;
+  const hs=$$('.hon'),dots=$$('#dots i');
+  gsap.set(hs.slice(1),{autoAlpha:0});
+  /* il colore entra piano dal crema della sezione sopra */
+  gsap.fromTo(sec,{backgroundColor:'#f5ecdb'},{backgroundColor:hs[0].dataset.bg,ease:'none',scrollTrigger:{trigger:sec,start:'top 90%',end:'top 10%',scrub:true}});
+  const vt=gsap.timeline({scrollTrigger:{trigger:sec,start:'top top',end:'+=170%',pin:true,scrub:1,
+   onUpdate:s=>{jar3&&jar3.set(Math.max(0,Math.min(1,(s.progress*3-.6)/2)));const i=Math.min(2,Math.floor(s.progress*2.999));dots.forEach((d,j)=>d.classList.toggle('on',j===i));sec.classList.toggle('dark',i===2)}}});
+  vt.from(hs[0].querySelector('.jar img'),{scale:.92,yPercent:4,duration:1,ease:'power2.out'})
+    .fromTo(hs[0].querySelector('.shine'),{backgroundPosition:'160% 0'},{backgroundPosition:'-60% 0',duration:1.1,ease:'none'},0);
+  [1,2].forEach(i=>{const a=hs[i-1],b=hs[i],L='t'+i;
+   vt.addLabel(L,'+=.5')
+     .to(a.querySelector('.nm'),{yPercent:-25,autoAlpha:0,duration:.4,ease:'power1.in'},L)
+     .to(a.querySelector('.jar'),{yPercent:-35,rotate:-3,scale:.92,autoAlpha:0,duration:.55,ease:'power1.in'},L)
+     .to(a.querySelector('.notes'),{yPercent:-15,autoAlpha:0,duration:.35,ease:'power1.in'},L)
+     .set(b,{autoAlpha:1},L)
+     .fromTo(sec,{backgroundColor:a.dataset.bg,color:a.dataset.ink},{backgroundColor:b.dataset.bg,color:b.dataset.ink,duration:.9,ease:'none',immediateRender:false},L+'+=.1')
+     .from(b.querySelector('.nm'),{yPercent:25,autoAlpha:0,duration:.7,ease:'power2.out'},L+'+=.5')
+     .from(b.querySelector('.jar'),{yPercent:35,rotate:3,scale:1.05,autoAlpha:0,duration:.85,ease:'power2.out'},L+'+=.35')
+     .from(b.querySelectorAll('.notes>div'),{y:20,autoAlpha:0,stagger:.06,duration:.5},L+'+=.55')
+     .fromTo(b.querySelector('.shine'),{backgroundPosition:'160% 0'},{backgroundPosition:'-60% 0',duration:1.1,ease:'none',immediateRender:false},L+'+=.5')
+     .set(a,{autoAlpha:0},L+'+=.8')});
+  vt.to({},{duration:.6});
   /* galleria orizzontale */
   const tr=$('#hzTrack');
   gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#viaggio',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:.35,invalidateOnRefresh:true}});
   $$('#hzTrack .im img').forEach(im=>gsap.fromTo(im,{xPercent:6},{xPercent:-6,ease:'none',scrollTrigger:{trigger:'#viaggio',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),scrub:.35,invalidateOnRefresh:true}}));
-  return()=>{window.removeEventListener('scroll',showHoney);window.removeEventListener('resize',showHoney);sec.classList.remove('pin','dark','has3d');gsap.set(hs,{clearProps:'visibility'});gsap.set(sec,{clearProps:'backgroundColor,color,position,top,minHeight,transition'});runway.replaceWith(sec)};
+  return()=>{sec.classList.remove('pin','dark','has3d');gsap.set(hs,{clearProps:'all'});gsap.set(sec,{clearProps:'backgroundColor,color'})};
  });
 
 
