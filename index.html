@@ -70,8 +70,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
 <div class="bar" id="bar"></div>
 <header class="top" id="top">
   <a class="brand" href="#home"><img src="img/logo-mark.webp" alt="">Le Api di Sephora</a>
-  <nav class="nav" aria-label="Principale"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="shop.html?v=11">Shop</a><a href="#contatti">Contatti</a></nav>
-  <a class="cart" href="shop.html?v=11">Carrello (<span data-count>0</span>)</a>
+  <nav class="nav" aria-label="Principale"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="shop.html?v=12">Shop</a><a href="#contatti">Contatti</a></nav>
+  <a class="cart" href="shop.html?v=12">Carrello (<span data-count>0</span>)</a>
 </header>
 
 <style>
@@ -116,7 +116,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
       <p class="hero-lead">Il lavoro delle api, le fioriture della montagna e una cura tutta artigianale.</p>
       <div class="hero-cta">
         <a class="btn fill mag" href="#mieli">Scopri i mieli <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
-        <a class="btn line mag" href="shop.html?v=11">Vai allo shop</a>
+        <a class="btn line mag" href="shop.html?v=12">Vai allo shop</a>
       </div>
     </div>
   </div>
@@ -262,7 +262,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
   <div class="wrap">
     <div class="prods-head"><h2 class="rv">Dall'alveare alla tua tavola</h2><p class="rv">Una piccola selezione per conoscere i profumi della Garfagnana e i prodotti che nascono dall'alveare.</p></div>
     <div class="grid" id="grid"></div>
-    <div class="more"><p>Nello shop trovi anche propoli, polline, pappa reale fresca, Propoli Junior e Propoli Spray.</p><a class="btn line mag" href="shop.html?v=11">Vedi tutto lo shop</a></div>
+    <div class="more"><p>Nello shop trovi anche propoli, polline, pappa reale fresca, Propoli Junior e Propoli Spray.</p><a class="btn line mag" href="shop.html?v=12">Vedi tutto lo shop</a></div>
   </div>
 </section>
 
@@ -296,32 +296,48 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
 </section>
 
 <style>
-.cta{position:relative;background:var(--wax);color:var(--paper);padding:150px 0 0;overflow:hidden}
-.drip{position:absolute;left:0;right:0;top:-1px;width:100%;height:120px}
-.cta h2{font-size:clamp(56px,7.4vw,124px);line-height:.92;max-width:10em;margin-top:40px}
+.cta{position:relative;background:var(--wax);color:var(--paper);padding:130px 0 0;overflow:hidden}
+.cta-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,80px);align-items:center}
+.cta h2{font-size:clamp(52px,6.4vw,108px);line-height:.92}
 .cta h2 em{color:var(--honey)}
-.cta-row{display:flex;flex-wrap:wrap;gap:16px;margin:48px 0 0}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px;margin:44px 0 0}
 .mail{display:block;margin-top:20px;opacity:.7;font-size:15px}
-.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:40px;align-items:center;margin-top:130px;padding:40px 0 46px;border-top:1px solid rgba(245,236,219,.18);font-size:15px}
-.foot img{width:92px}
+.trio{position:relative;height:clamp(340px,34vw,480px)}
+.trio::before{content:"";position:absolute;left:8%;right:8%;top:12%;bottom:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(227,162,26,.28),rgba(227,162,26,0))}
+.trio img{position:absolute;bottom:4%;height:78%;width:auto;clip-path:inset(0 0 3.5% 0);filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))}
+.trio .j1{left:2%;height:66%;transform:rotate(-6deg)}
+.trio .j2{left:50%;transform:translateX(-50%);height:82%;z-index:2}
+.trio .j3{right:2%;height:66%;transform:rotate(6deg)}
+.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:40px;align-items:center;margin-top:110px;padding:40px 0 46px;border-top:1px solid rgba(245,236,219,.18);font-size:15px}
+.fbrand{display:flex;align-items:center;gap:12px;font:600 22px var(--serif);text-decoration:none;opacity:1!important}
+.fbrand img{width:44px;height:44px}
+@media (max-width:900px){.cta-in{grid-template-columns:minmax(0,1fr)}.trio{height:300px}}
 .foot nav{display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
 .foot a{text-decoration:none;opacity:.8}
 .foot a:hover{opacity:1;color:var(--honey)}
 .foot p{margin:0;opacity:.6;text-align:right}
 </style>
 <section class="cta" id="contatti">
-  <svg class="drip" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path id="dripPath" fill="#ecdfc6" d="M0 0H1440V20C1380 20 1370 22 1360 40C1352 58 1340 58 1332 40C1322 22 1240 20 1160 20C1100 20 1094 24 1088 52C1082 80 1066 80 1060 52C1054 24 1000 20 900 20C760 20 752 24 746 36C740 48 728 48 722 36C716 24 600 20 520 20C440 20 432 24 426 62C420 96 400 96 394 62C388 24 300 20 220 20C150 20 142 24 138 34C134 44 124 44 120 34C116 24 60 20 0 20Z"/></svg>
   <div class="wrap">
-    <h2 class="rv">Serve un consiglio <em>prima di scegliere?</em></h2>
-    <p class="rv" style="max-width:32em;opacity:.8;margin:28px 0 0">Per disponibilità, formati o consegna, scrivici direttamente: ti rispondiamo prima di procedere con l'ordine.</p>
-    <div class="cta-row">
-      <a class="btn fill mag" href="mailto:info@leapidisephora.it">Scrivici via email</a>
-      <a class="btn line mag" href="https://www.instagram.com/leapidisephora/" target="_blank" rel="noopener">Instagram @leapidisephora</a>
+    <div class="cta-in">
+      <div>
+        <h2 class="rv">Serve un consiglio <em>prima di scegliere?</em></h2>
+        <p class="rv" style="max-width:32em;opacity:.8;margin:28px 0 0">Per disponibilità, formati o consegna, scrivici direttamente: ti rispondiamo prima di procedere con l'ordine.</p>
+        <div class="cta-row">
+          <a class="btn fill mag" href="mailto:info@leapidisephora.it">Scrivici via email</a>
+          <a class="btn line mag" href="https://www.instagram.com/leapidisephora/" target="_blank" rel="noopener">Instagram @leapidisephora</a>
+        </div>
+        <span class="mail">info@leapidisephora.it</span>
+      </div>
+      <div class="trio" id="trio" aria-hidden="true">
+        <img class="j1" src="img/jar-acacia.webp" alt="">
+        <img class="j2" src="img/jar-millefiori.webp" alt="">
+        <img class="j3" src="img/jar-castagno.webp" alt="">
+      </div>
     </div>
-    <span class="mail">info@leapidisephora.it</span>
     <footer class="foot">
-      <img src="img/logo.webp" alt="Le Api di Sephora">
-      <nav aria-label="Fondo pagina"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="#prodotti">Prodotti</a><a href="shop.html?v=11">Shop</a></nav>
+      <a class="fbrand" href="#home"><img src="img/logo-mark.webp" alt="">Le Api di Sephora</a>
+      <nav aria-label="Fondo pagina"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="#prodotti">Prodotti</a><a href="shop.html?v=12">Shop</a></nav>
       <p>Miele artigianale della Garfagnana<br>© 2026 Le Api di Sephora</p>
     </footer>
   </div>
@@ -363,7 +379,7 @@ $$('.notes .pr dt').forEach(d=>d.remove());
 $('#stage').insertAdjacentHTML('beforeend','<div class="j3d" aria-hidden="true"><div id="j3dHost"></div></div>');
 
 const prods=[['Miele','Acacia','Da 6,50 EUR','jar-acacia','#efe0a0'],['Miele','Millefiori','Da 6,00 EUR','jar-millefiori','#eab35a'],['Miele','Castagno','Da 7,00 EUR','jar-castagno','#c98a4a'],['Miele in favo','Acacia','Da 10,00 EUR','favo2','#e9c87a']];
-$('#grid').innerHTML=prods.map(p=>`<a class="card" href="shop.html?v=11#${p[3]==='favo2'?'favo':p[3].replace('jar-','')}" style="--tone:${p[4]}"><div class="ph${p[3]==='favo2'?' cov':''}"><img src="img/${p[3]}.webp" alt="${p[1]}"></div><div class="tx"><span><small>${p[0]}</small><strong>${p[1]}</strong></span><em>${p[2]}</em></div></a>`).join('');
+$('#grid').innerHTML=prods.map(p=>`<a class="card" href="shop.html?v=12#${p[3]==='favo2'?'favo':p[3].replace('jar-','')}" style="--tone:${p[4]}"><div class="ph${p[3]==='favo2'?' cov':''}"><img src="img/${p[3]}.webp" alt="${p[1]}"></div><div class="tx"><span><small>${p[0]}</small><strong>${p[1]}</strong></span><em>${p[2]}</em></div></a>`).join('');
 
 const words=['Castagno','Acacia','Millefiori','Propoli','Polline','Miele in favo','Pappa reale'];
 const seq=words.map(w=>`<span>${w}${HEX}</span>`).join('');
@@ -464,9 +480,8 @@ else{
  /* card in 3D */
  gsap.from('.card',{y:40,opacity:0,duration:.7,stagger:.06,ease:'power3.out',scrollTrigger:{trigger:'#grid',start:'top 92%'}});
 
- /* goccia che cola */
- const dp=$('#dripPath');
- gsap.fromTo(dp,{scaleY:.35},{scaleY:1,transformOrigin:'50% 0%',ease:'none',scrollTrigger:{trigger:'#contatti',start:'top bottom',end:'top 30%',scrub:true}});
+ /* i tre vasetti entrano nel finale */
+ gsap.from('#trio img',{yPercent:30,opacity:0,duration:1,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'#trio',start:'top 85%'}});
 
  /* pulsanti magnetici e cursore */
  $$('.mag').forEach(b=>{const qx=gsap.quickTo(b,'x',{duration:.5}),qy=gsap.quickTo(b,'y',{duration:.5});
