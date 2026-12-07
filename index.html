@@ -496,7 +496,7 @@ else{
   const tr=$('#hzTrack');
   gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#viaggio',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:.35,invalidateOnRefresh:true}});
   $$('#hzTrack .im img').forEach(im=>gsap.fromTo(im,{xPercent:6},{xPercent:-6,ease:'none',scrollTrigger:{trigger:'#viaggio',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),scrub:.35,invalidateOnRefresh:true}}));
-  return()=>{sec.classList.remove('pin','dark','has3d');gsap.set(hs,{clearProps:'all'});gsap.set(sec,{clearProps:'backgroundColor,color,position,top,minHeight'});runway.replaceWith(sec)};
+  return()=>{window.removeEventListener('scroll',showHoney);window.removeEventListener('resize',showHoney);sec.classList.remove('pin','dark','has3d');gsap.set(hs,{clearProps:'visibility'});gsap.set(sec,{clearProps:'backgroundColor,color,position,top,minHeight,transition'});runway.replaceWith(sec)};
  });
 
 
