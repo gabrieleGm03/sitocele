@@ -461,11 +461,18 @@ else{
 
   /* tre mieli in stile Apple */
   const sec=$('#mieli');sec.classList.add('pin');
+  const runway=document.createElement('div');
+  sec.before(runway);
+  runway.append(sec);
+  runway.style.minHeight='calc(100vh + 170vh)';
+  sec.style.minHeight='100vh';
+  sec.style.position='sticky';
+  sec.style.top='0';
   const hs=$('.hon'),dots=$('#dots i');
   gsap.set(hs.slice(1),{autoAlpha:0});
   gsap.set(sec,{backgroundColor:hs[0].dataset.bg,color:hs[0].dataset.ink});
   const vt=gsap.timeline({
-    scrollTrigger:{trigger:sec,start:'top top',end:'+=170%',pin:true,scrub:1},
+    scrollTrigger:{trigger:runway,start:'top top',end:()=>'+='+(runway.offsetHeight-sec.offsetHeight),scrub:1,invalidateOnRefresh:true},
     onUpdate(){
       const time=this.time();
       const index=time>=this.labels.castagno+.45?2:time>=this.labels.millefiori+.45?1:0;
@@ -489,7 +496,7 @@ else{
   const tr=$('#hzTrack');
   gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#viaggio',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:.35,invalidateOnRefresh:true}});
   $$('#hzTrack .im img').forEach(im=>gsap.fromTo(im,{xPercent:6},{xPercent:-6,ease:'none',scrollTrigger:{trigger:'#viaggio',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),scrub:.35,invalidateOnRefresh:true}}));
-  return()=>{sec.classList.remove('pin','dark','has3d');gsap.set(hs,{clearProps:'all'});gsap.set(sec,{clearProps:'backgroundColor,color'})};
+  return()=>{sec.classList.remove('pin','dark','has3d');gsap.set(hs,{clearProps:'all'});gsap.set(sec,{clearProps:'backgroundColor,color,position,top,minHeight'});runway.replaceWith(sec)};
  });
 
 
