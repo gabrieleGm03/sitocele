@@ -87,8 +87,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
 <div class="bar" id="bar"></div>
 <header class="top" id="top">
   <a class="brand" href="#home"><img src="img/logo-mark.webp" alt="">Le Api di Sephora</a>
-  <nav class="nav" aria-label="Principale"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="shop.html?v=28">Shop</a><a href="#contatti">Contatti</a></nav>
-  <a class="cart" href="shop.html?v=28">Carrello <b data-count>0</b></a>
+  <nav class="nav" aria-label="Principale"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="shop.html?v=29">Shop</a><a href="#contatti">Contatti</a></nav>
+  <a class="cart" href="shop.html?v=29">Carrello <b data-count>0</b></a>
 </header>
 
 <style>
@@ -133,7 +133,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
       <p class="hero-lead">Il lavoro delle api, le fioriture della montagna e una cura tutta artigianale.</p>
       <div class="hero-cta">
         <a class="btn fill mag" href="#mieli">Scopri i mieli <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
-        <a class="btn line mag" href="shop.html?v=28">Vai allo shop</a>
+        <a class="btn line mag" href="shop.html?v=29">Vai allo shop</a>
       </div>
     </div>
   </div>
@@ -146,46 +146,46 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
 </section>
 
 <style>
-.marq{background:var(--honey);color:var(--wax);overflow:hidden;padding:26px 0;border-block:1px solid rgba(36,21,12,.2)}
+.marq{background:var(--paper);color:var(--wax);overflow:hidden;padding:16px 0;border-block:1px solid var(--line)}
 .marq-in{display:flex;width:max-content;will-change:transform}
-.marq span{font:italic 500 clamp(40px,5vw,72px)/1 var(--serif);display:flex;align-items:center;gap:44px;padding-right:44px;white-space:nowrap}
-.marq svg{width:26px;height:26px;flex:none}
+.marq span{font:italic 500 clamp(22px,2vw,30px)/1 var(--serif);display:flex;align-items:center;gap:34px;padding-right:34px;white-space:nowrap;opacity:.85}
+.marq svg{width:9px;height:9px;flex:none;color:var(--honey)}
 </style>
 <div class="marq" aria-hidden="true"><div class="marq-in" id="marq"></div></div>
 
 <style>
-.story{background:var(--paper);overflow:hidden}
-.story-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);align-items:center;padding-block:130px}
-.story h2{font-size:clamp(44px,4.6vw,72px);margin-bottom:34px}
+.story{background:var(--paper);overflow:hidden;padding-block:140px 130px}
+.story .eyebrow{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0 0 22px}
+.story h2{font-size:clamp(48px,6vw,98px);line-height:.98;max-width:13em;margin:0 0 64px}
 .story h2 em{color:var(--amber)}
-.story p{margin:0 0 18px;max-width:34em;color:rgba(36,21,12,.82)}
-.steps{list-style:none;padding:0;margin:34px 0 0;border-top:1px solid var(--line)}
-.steps li{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font:600 22px var(--serif)}
-.steps i{width:9px;height:9px;border-radius:50%;background:var(--honey);box-shadow:0 0 0 5px color-mix(in srgb,var(--honey) 22%,transparent);flex:none;margin-right:4px}
-.col{position:relative;aspect-ratio:5/6;max-width:620px}
-.col figure{margin:0;position:absolute;overflow:hidden;will-change:transform}
-.col img{width:100%;height:100%;object-fit:cover}
-.col .c1{left:0;top:0;width:80%;height:86%;border-radius:24px}
-.col .c2{right:0;bottom:0;width:54%;aspect-ratio:4/3;border-radius:18px;border:10px solid var(--paper);box-shadow:0 40px 70px -35px rgba(36,21,12,.5)}
-.col figcaption{position:absolute;left:18px;bottom:16px;background:rgba(245,236,219,.92);color:var(--wax);font-size:13px;font-weight:600;padding:7px 12px;border-radius:99px}
+.story-ph{margin:0;position:relative;border-radius:28px;overflow:hidden;aspect-ratio:21/9}
+.story-ph img{position:absolute;inset:0;width:100%;height:118%;top:-9%;object-fit:cover;will-change:transform}
+.story-ph figcaption{position:absolute;left:24px;bottom:22px;color:var(--paper);font:500 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.story-txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);margin-top:72px;align-items:start}
+.story .lead{font:500 clamp(24px,2.1vw,32px)/1.3 var(--serif);color:var(--wax);margin:0;max-width:18em}
+.story-cols p{margin:0 0 18px;max-width:34em;color:rgba(36,21,12,.78)}
+.steps{list-style:none;padding:0;margin:80px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,60px)}
+.steps li{border-top:1px solid var(--wax);padding-top:20px;font:500 clamp(20px,1.7vw,26px)/1.25 var(--serif)}
+.steps b{display:block;font:600 12px var(--sans);letter-spacing:.14em;color:var(--amber);margin-bottom:14px}
+@media (max-width:900px){.story-txt,.steps{grid-template-columns:minmax(0,1fr)}.story-ph{aspect-ratio:4/3}.story{padding-block:90px}}
 </style>
 <section class="story" id="storia">
-  <div class="wrap story-in" id="storyIn">
-    <div class="col" id="col">
-      <figure class="c1"><img src="img/favo2.webp" alt="Telaio di favo con le celle piene di miele"></figure>
-      <figure class="c2"><img src="img/apiario.webp" alt="Arnie in un prato di montagna in Garfagnana"><figcaption>Garfagnana, Toscana</figcaption></figure>
+  <div class="wrap">
+    <p class="eyebrow rv">La nostra storia</p>
+    <h2 class="rv">Osservazione, pazienza e rispetto per <em>le stagioni</em></h2>
+    <figure class="story-ph" id="storyPh"><img src="img/apiario.webp" alt="Arnie in un prato di montagna in Garfagnana, con le Apuane sullo sfondo"><figcaption>Garfagnana, Toscana</figcaption></figure>
+    <div class="story-txt">
+      <p class="lead rv">Ogni raccolto segue le fioriture e il ritmo degli alveari. Il miele viene lavorato con attenzione per conservarne profumi, consistenza e carattere.</p>
+      <div class="story-cols">
+        <p class="rv">Colore, aroma e densità possono cambiare da una stagione all'altra: sono il segno del clima, dei fiori incontrati dalle api e del territorio in cui vivono.</p>
+        <p class="rv">Per questo ogni vasetto non cerca di essere identico al precedente, ma di raccontare con sincerità il momento della sua raccolta.</p>
+      </div>
     </div>
-    <div>
-      <h2 class="rv">Osservazione, pazienza e rispetto per <em>le stagioni</em></h2>
-      <p class="rv">Ogni raccolto segue le fioriture e il ritmo degli alveari. Il miele viene lavorato con attenzione per conservarne profumi, consistenza e carattere.</p>
-      <p class="rv">Colore, aroma e densità possono cambiare da una stagione all'altra: sono il segno del clima, dei fiori incontrati dalle api e del territorio in cui vivono.</p>
-      <p class="rv">Per questo ogni vasetto non cerca di essere identico al precedente, ma di raccontare con sincerità il momento della sua raccolta.</p>
-      <ul class="steps" id="steps">
-        <li><i></i>Cura quotidiana degli alveari</li>
-        <li><i></i>Raccolte legate alle fioriture del territorio</li>
-        <li><i></i>Lavorazione attenta in piccoli lotti</li>
-      </ul>
-    </div>
+    <ol class="steps" id="steps">
+      <li><b>01</b>Cura quotidiana degli alveari</li>
+      <li><b>02</b>Raccolte legate alle fioriture del territorio</li>
+      <li><b>03</b>Lavorazione attenta in piccoli lotti</li>
+    </ol>
   </div>
 </section>
 
@@ -284,7 +284,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
   <div class="wrap">
     <div class="prods-head"><h2 class="rv">Dall'alveare alla tua tavola</h2><p class="rv">Una piccola selezione per conoscere i profumi della Garfagnana e i prodotti che nascono dall'alveare.</p></div>
     <div class="grid" id="grid"></div>
-    <div class="more"><p>Nello shop trovi anche propoli, polline, pappa reale fresca, Propoli Junior e Propoli Spray.</p><a class="btn line mag" href="shop.html?v=28">Vedi tutto lo shop</a></div>
+    <div class="more"><p>Nello shop trovi anche propoli, polline, pappa reale fresca, Propoli Junior e Propoli Spray.</p><a class="btn line mag" href="shop.html?v=29">Vedi tutto lo shop</a></div>
   </div>
 </section>
 
@@ -359,7 +359,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
     </div>
     <footer class="foot">
       <a class="fbrand" href="#home"><img src="img/logo-mark.webp" alt="">Le Api di Sephora</a>
-      <nav aria-label="Fondo pagina"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="#prodotti">Prodotti</a><a href="shop.html?v=28">Shop</a></nav>
+      <nav aria-label="Fondo pagina"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="#prodotti">Prodotti</a><a href="shop.html?v=29">Shop</a></nav>
       <p>Miele artigianale della Garfagnana<br>© 2026 Le Api di Sephora</p>
     </footer>
   </div>
@@ -401,7 +401,7 @@ $$('.notes .pr dt').forEach(d=>d.remove());
 $('#stage').insertAdjacentHTML('beforeend','<div class="j3d" aria-hidden="true"><div id="j3dHost"></div></div>');
 
 const prods=[['Miele','Acacia','Da 6,50 EUR','jar-acacia','#efe0a0'],['Miele','Millefiori','Da 6,00 EUR','jar-millefiori','#eab35a'],['Miele','Castagno','Da 7,00 EUR','jar-castagno','#c98a4a'],['Miele in favo','Acacia','Da 10,00 EUR','favo2','#e9c87a']];
-$('#grid').innerHTML=prods.map(p=>`<a class="card" href="shop.html?v=28#${p[3]==='favo2'?'favo':p[3].replace('jar-','')}" style="--tone:${p[4]}"><div class="ph${p[3]==='favo2'?' cov':''}"><img src="img/${p[3]}.webp" alt="${p[1]}"></div><div class="tx"><span><small>${p[0]}</small><strong>${p[1]}</strong></span><em>${p[2]}</em></div></a>`).join('');
+$('#grid').innerHTML=prods.map(p=>`<a class="card" href="shop.html?v=29#${p[3]==='favo2'?'favo':p[3].replace('jar-','')}" style="--tone:${p[4]}"><div class="ph${p[3]==='favo2'?' cov':''}"><img src="img/${p[3]}.webp" alt="${p[1]}"></div><div class="tx"><span><small>${p[0]}</small><strong>${p[1]}</strong></span><em>${p[2]}</em></div></a>`).join('');
 
 const words=['Castagno','Acacia','Millefiori','Propoli','Polline','Miele in favo','Pappa reale'];
 const seq=words.map(w=>`<span>${w}${HEX}</span>`).join('');
@@ -471,11 +471,9 @@ else{
  const mm=gsap.matchMedia();
  mm.add('(min-width: 901px)',()=>{
   /* storia: due foto sovrapposte con profondità */
-  gsap.fromTo('#col .c1',{clipPath:'inset(10% 10% 10% 10% round 24px)'},{clipPath:'inset(0% 0% 0% 0% round 24px)',duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'#col',start:'top 80%'}});
-  gsap.from('#col .c2',{yPercent:40,opacity:0,duration:1.1,ease:'power3.out',delay:.25,scrollTrigger:{trigger:'#col',start:'top 80%'}});
-  gsap.fromTo('#col .c1 img',{scale:1.18},{scale:1,ease:'none',scrollTrigger:{trigger:'#storia',start:'top bottom',end:'bottom top',scrub:true}});
-  gsap.fromTo('#col .c2',{y:70},{y:-70,ease:'none',scrollTrigger:{trigger:'#storia',start:'top bottom',end:'bottom top',scrub:true}});
-  gsap.from('#steps li',{x:-20,opacity:0,stagger:.1,duration:.6,ease:'power3.out',scrollTrigger:{trigger:'#steps',start:'top 90%'}});
+  gsap.fromTo('#storyPh',{clipPath:'inset(12% 14% 12% 14% round 28px)'},{clipPath:'inset(0% 0% 0% 0% round 28px)',ease:'none',scrollTrigger:{trigger:'#storyPh',start:'top 95%',end:'top 35%',scrub:true}});
+  gsap.fromTo('#storyPh img',{yPercent:-6,scale:1.12},{yPercent:6,scale:1,ease:'none',scrollTrigger:{trigger:'#storyPh',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.from('#steps li',{y:30,opacity:0,stagger:.12,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#steps',start:'top 90%'}});
 
   /* tre mieli in stile Apple */
   const sec=$('#mieli');sec.classList.add('pin');
