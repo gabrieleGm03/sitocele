@@ -21,7 +21,7 @@ window.makeJar3D = (host, honeys) => {
   ex.fillStyle = 'rgba(255,230,180,.6)'; ex.fillRect(330, 70, 120, 60);
   const et = new T.CanvasTexture(ec); et.mapping = T.EquirectangularReflectionMapping;
   const pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(et).texture; et.dispose();
-  renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
   scene.add(new T.HemisphereLight(0xfff6e5, 0x4a2a12, 0.25));
   const key = new T.DirectionalLight(0xffffff, 0.6); key.position.set(-4, 5, 6); scene.add(key);
   const rim = new T.PointLight(0xffc766, 1.6, 30); rim.position.set(3.5, 1.5, -4); scene.add(rim);
@@ -31,10 +31,10 @@ window.makeJar3D = (host, honeys) => {
   const seg = 72;
   // vetro: profilo di un vasetto con spalla e collo
   const prof = [[0, -1.25], [0.9, -1.25], [0.99, -1.17], [1.0, -1.05], [1.0, 0.92], [0.97, 1.02], [0.86, 1.12], [0.8, 1.16], [0.8, 1.34], [0.0, 1.34]].map(p => new T.Vector2(p[0], p[1]));
-  const glassMat = new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.6, transparent: true, opacity: 0.28, side: T.DoubleSide, depthWrite: false });
+  const glassMat = new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 0.7, transparent: true, opacity: 0.12, side: T.DoubleSide, depthWrite: false });
   jar.add(new T.Mesh(new T.LatheGeometry(prof, seg), glassMat));
   // miele
-  const honeyMat = new T.MeshPhysicalMaterial({ color: 0xf0c94a, metalness: 0, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 0.9, emissive: 0x3a2000 });
+  const honeyMat = new T.MeshPhysicalMaterial({ color: 0xf0c94a, metalness: 0, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.15, envMapIntensity: 0.3, emissive: 0x3a2000 });
   const honeyProf = [[0, -1.19], [0.88, -1.19], [0.95, -1.12], [0.955, -1.0], [0.955, 0.9], [0.92, 0.98], [0.0, 0.98]].map(p => new T.Vector2(p[0], p[1]));
   const honey = new T.Mesh(new T.LatheGeometry(honeyProf, seg), honeyMat);
   jar.add(honey);
@@ -42,7 +42,7 @@ window.makeJar3D = (host, honeys) => {
   const hl = new T.Mesh(new T.PlaneGeometry(0.09, 1.7), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.38, depthWrite: false }));
   hl.position.set(-0.42, 0.0, 1.06); hl.rotation.y = -0.35; scene.add(hl);
   // coperchio
-  const lidMat = new T.MeshStandardMaterial({ color: 0xd9ad55, metalness: 1, roughness: 0.28, envMapIntensity: 1.3 });
+  const lidMat = new T.MeshStandardMaterial({ color: 0xc8922c, metalness: 1, roughness: 0.22, envMapIntensity: 1.1 });
   const lid = new T.Mesh(new T.CylinderGeometry(0.9, 0.9, 0.34, seg), lidMat); lid.position.y = 1.47; jar.add(lid);
   const lidTop = new T.Mesh(new T.CylinderGeometry(0.84, 0.9, 0.06, seg), lidMat); lidTop.position.y = 1.67; jar.add(lidTop);
   for (let i = 0; i < 3; i++) { const r = new T.Mesh(new T.TorusGeometry(0.905, 0.012, 6, seg), lidMat); r.rotation.x = Math.PI / 2; r.position.y = 1.38 + i * 0.09; jar.add(r); }
@@ -82,7 +82,7 @@ window.makeJar3D = (host, honeys) => {
     const f = shown * (cols.length - 1), i = Math.min(cols.length - 2, Math.floor(f)), k = f - i;
     const e = k < 0.35 ? 0 : k > 0.65 ? 1 : (k - 0.35) / 0.3;
     tmp.copy(cols[i]).lerp(cols[i + 1], e * e * (3 - 2 * e));
-    honeyMat.color.copy(tmp); honeyMat.emissive.copy(tmp).multiplyScalar(0.12);
+    honeyMat.color.copy(tmp); honeyMat.emissive.copy(tmp).multiplyScalar(0.22);
     setName(Math.round(f));
     const vel = (target - prog); prog = target; tiltV += (vel * 6 - tiltV) * 0.08;
     jar.rotation.y = -0.35 + shown * Math.PI * 2.4 + Math.sin(t / 1600) * 0.06;
