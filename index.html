@@ -7,7 +7,7 @@
 <meta name="description" content="Miele artigianale della Garfagnana: acacia, millefiori, castagno e i prodotti dell'alveare.">
 <meta name="theme-color" content="#24150c">
 <link rel="icon" href="img/logo-mark.webp">
-<script src="fx.js?v=13"></script>
+<script src="fx.js?v=14"></script>
 <link rel="preload" as="image" href="img/home.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,8 +70,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
 <div class="bar" id="bar"></div>
 <header class="top" id="top">
   <a class="brand" href="#home"><img src="img/logo-mark.webp" alt="">Le Api di Sephora</a>
-  <nav class="nav" aria-label="Principale"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="shop.html?v=19">Shop</a><a href="#contatti">Contatti</a></nav>
-  <a class="cart" href="shop.html?v=19">Carrello (<span data-count>0</span>)</a>
+  <nav class="nav" aria-label="Principale"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="shop.html?v=20">Shop</a><a href="#contatti">Contatti</a></nav>
+  <a class="cart" href="shop.html?v=20">Carrello (<span data-count>0</span>)</a>
 </header>
 
 <style>
@@ -116,7 +116,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
       <p class="hero-lead">Il lavoro delle api, le fioriture della montagna e una cura tutta artigianale.</p>
       <div class="hero-cta">
         <a class="btn fill mag" href="#mieli">Scopri i mieli <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
-        <a class="btn line mag" href="shop.html?v=19">Vai allo shop</a>
+        <a class="btn line mag" href="shop.html?v=20">Vai allo shop</a>
       </div>
     </div>
   </div>
@@ -177,12 +177,16 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
 .vars-head{padding-top:110px}
 .vars-head h2{font-size:clamp(44px,4.6vw,72px);max-width:13em}
 .stage{display:grid;gap:60px;padding-block:60px 110px}
-.hon{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.hon .nm{font:italic 500 clamp(80px,10vw,170px)/.85 var(--serif);letter-spacing:-.03em}
+.hon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr) minmax(0,.9fr);gap:clamp(40px,6vw,110px);align-items:center}
+.hon .nm{font:italic 500 clamp(64px,7.6vw,136px)/.85 var(--serif);letter-spacing:-.03em;justify-self:end;text-align:left}
 .hon .nm small{display:block;font:500 16px var(--sans);font-style:normal;letter-spacing:0;margin-bottom:18px;opacity:.7}
 .jar{position:relative;display:grid;place-items:center}
 .jar::before{content:"";position:absolute;width:118%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 65%)}
-.jar img{position:relative;width:min(330px,100%)}
+.jar .jw{position:relative;display:block;width:min(310px,100%);animation:jfloat 7s ease-in-out infinite alternate}
+.jar img{position:relative;display:block;width:100%}
+.jar .shine{position:absolute;inset:0;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.55) 48%,rgba(255,255,255,.12) 53%,rgba(255,255,255,0) 62%) 160% 0/260% 100% no-repeat;mix-blend-mode:screen;pointer-events:none}
+@keyframes jfloat{from{transform:translateY(0) rotate(-.4deg)}to{transform:translateY(-7px) rotate(.4deg)}}
+@media (prefers-reduced-motion:reduce){.jar .jw{animation:none}}
 .jar::after{content:"";position:absolute;bottom:-14px;width:70%;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(36,21,12,.35),rgba(36,21,12,0))}
 .notes{display:grid;gap:0;border-top:1px solid currentColor}
 .notes div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(36,21,12,.22);font-size:16px}
@@ -262,7 +266,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
   <div class="wrap">
     <div class="prods-head"><h2 class="rv">Dall'alveare alla tua tavola</h2><p class="rv">Una piccola selezione per conoscere i profumi della Garfagnana e i prodotti che nascono dall'alveare.</p></div>
     <div class="grid" id="grid"></div>
-    <div class="more"><p>Nello shop trovi anche propoli, polline, pappa reale fresca, Propoli Junior e Propoli Spray.</p><a class="btn line mag" href="shop.html?v=19">Vedi tutto lo shop</a></div>
+    <div class="more"><p>Nello shop trovi anche propoli, polline, pappa reale fresca, Propoli Junior e Propoli Spray.</p><a class="btn line mag" href="shop.html?v=20">Vedi tutto lo shop</a></div>
   </div>
 </section>
 
@@ -337,7 +341,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
     </div>
     <footer class="foot">
       <a class="fbrand" href="#home"><img src="img/logo-mark.webp" alt="">Le Api di Sephora</a>
-      <nav aria-label="Fondo pagina"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="#prodotti">Prodotti</a><a href="shop.html?v=19">Shop</a></nav>
+      <nav aria-label="Fondo pagina"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="#prodotti">Prodotti</a><a href="shop.html?v=20">Shop</a></nav>
       <p>Miele artigianale della Garfagnana<br>© 2026 Le Api di Sephora</p>
     </footer>
   </div>
@@ -373,13 +377,13 @@ const honeys=[
  {n:'Castagno',k:'Deciso',bg:'#4a2412',ink:'#f5ecdb',img:'castagno',p:'Da 7,00 EUR',col:'Ambra scuro, quasi bruno',gus:'Intenso, con un finale amarognolo',uso:'Formaggi stagionati, carni, chi ama i gusti decisi'}];
 $('#stage').innerHTML=honeys.map(h=>`<article class="hon" data-bg="${h.bg}" data-ink="${h.ink}">
  <h3 class="nm"><small>${h.k}</small>${h.n}</h3>
- <div class="jar"><img src="img/jar-${h.img}.webp" alt="Vasetto di miele di ${h.n.toLowerCase()}"></div>
+ <div class="jar"><span class="jw"><img src="img/jar-${h.img}.webp" alt="Vasetto di miele di ${h.n.toLowerCase()}"><i class="shine" style="--m:url(img/jar-${h.img}.webp)"></i></span></div>
  <dl class="notes"><div><dt>Colore</dt><dd>${h.col}</dd></div><div><dt>Sapore</dt><dd>${h.gus}</dd></div><div><dt>A tavola</dt><dd>${h.uso}</dd></div><div class="pr"><dt class="sr">Prezzo</dt><dd>${h.p}</dd></div></dl></article>`).join('');
 $$('.notes .pr dt').forEach(d=>d.remove());
 $('#stage').insertAdjacentHTML('beforeend','<div class="j3d" aria-hidden="true"><div id="j3dHost"></div></div>');
 
 const prods=[['Miele','Acacia','Da 6,50 EUR','jar-acacia','#efe0a0'],['Miele','Millefiori','Da 6,00 EUR','jar-millefiori','#eab35a'],['Miele','Castagno','Da 7,00 EUR','jar-castagno','#c98a4a'],['Miele in favo','Acacia','Da 10,00 EUR','favo2','#e9c87a']];
-$('#grid').innerHTML=prods.map(p=>`<a class="card" href="shop.html?v=19#${p[3]==='favo2'?'favo':p[3].replace('jar-','')}" style="--tone:${p[4]}"><div class="ph${p[3]==='favo2'?' cov':''}"><img src="img/${p[3]}.webp" alt="${p[1]}"></div><div class="tx"><span><small>${p[0]}</small><strong>${p[1]}</strong></span><em>${p[2]}</em></div></a>`).join('');
+$('#grid').innerHTML=prods.map(p=>`<a class="card" href="shop.html?v=20#${p[3]==='favo2'?'favo':p[3].replace('jar-','')}" style="--tone:${p[4]}"><div class="ph${p[3]==='favo2'?' cov':''}"><img src="img/${p[3]}.webp" alt="${p[1]}"></div><div class="tx"><span><small>${p[0]}</small><strong>${p[1]}</strong></span><em>${p[2]}</em></div></a>`).join('');
 
 const words=['Castagno','Acacia','Millefiori','Propoli','Polline','Miele in favo','Pappa reale'];
 const seq=words.map(w=>`<span>${w}${HEX}</span>`).join('');
@@ -458,7 +462,8 @@ else{
   gsap.set(hs.slice(1),{autoAlpha:0});
   const vt=gsap.timeline({scrollTrigger:{trigger:sec,start:'top top',end:'+=170%',pin:true,scrub:.35,
    onUpdate:s=>{jar3&&jar3.set(Math.max(0,Math.min(1,(s.progress*3-.6)/2)));const i=Math.min(2,Math.floor(s.progress*2.999));dots.forEach((d,j)=>d.classList.toggle('on',j===i));sec.classList.toggle('dark',i===2)}}});
-  vt.from(hs[0].querySelector('.jar img'),{scale:.86,yPercent:8,duration:1,ease:'power2.out'});
+  vt.from(hs[0].querySelector('.jar img'),{scale:.86,yPercent:8,duration:1,ease:'power2.out'})
+    .fromTo(hs[0].querySelector('.shine'),{backgroundPosition:'160% 0'},{backgroundPosition:'-60% 0',duration:1.1,ease:'none'},0);
   [1,2].forEach(i=>{const a=hs[i-1],b=hs[i],L='t'+i;
    vt.addLabel(L,'+=.6')
      .to(a.querySelector('.nm'),{yPercent:-70,autoAlpha:0,duration:.7,ease:'power2.in'},L)
@@ -469,6 +474,7 @@ else{
      .from(b.querySelector('.nm'),{yPercent:70,autoAlpha:0,duration:.9,ease:'power3.out'},L+'+=.6')
      .from(b.querySelector('.jar'),{yPercent:75,rotate:4,scale:1.12,autoAlpha:0,duration:1,ease:'power3.out'},L+'+=.62')
      .from(b.querySelectorAll('.notes>div'),{y:30,autoAlpha:0,stagger:.08,duration:.6},L+'+=.75')
+     .fromTo(b.querySelector('.shine'),{backgroundPosition:'160% 0'},{backgroundPosition:'-60% 0',duration:1.1,ease:'none'},L+'+=.9')
      .set(a,{autoAlpha:0},L+'+=.8')});
   vt.to({},{duration:.6});
   /* galleria orizzontale */
