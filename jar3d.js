@@ -12,19 +12,29 @@ window.makeJar3D = (host, honeys) => {
   cam.position.set(0, 0.35, 10.6);
   cam.lookAt(0, 0.05, 0);
 
-  scene.add(new T.HemisphereLight(0xfff6e5, 0x4a2a12, 0.55));
-  const key = new T.DirectionalLight(0xffffff, 0.75); key.position.set(-4, 5, 6); scene.add(key);
-  const rim = new T.PointLight(0xffc766, 1.3, 30); rim.position.set(3.5, 1.5, -4); scene.add(rim);
+  // ambiente: una stanza calda con una finestra, per riflessi realistici su vetro, miele e metallo
+  const ec = document.createElement('canvas'); ec.width = 512; ec.height = 256;
+  const ex = ec.getContext('2d');
+  const g = ex.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#fff3dc'); g.addColorStop(.45, '#c9a27a'); g.addColorStop(1, '#2a170b');
+  ex.fillStyle = g; ex.fillRect(0, 0, 512, 256);
+  ex.fillStyle = 'rgba(255,255,255,.95)'; ex.fillRect(60, 40, 70, 110); ex.fillRect(140, 40, 70, 110);
+  ex.fillStyle = 'rgba(255,230,180,.6)'; ex.fillRect(330, 70, 120, 60);
+  const et = new T.CanvasTexture(ec); et.mapping = T.EquirectangularReflectionMapping;
+  const pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(et).texture; et.dispose();
+  renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  scene.add(new T.HemisphereLight(0xfff6e5, 0x4a2a12, 0.25));
+  const key = new T.DirectionalLight(0xffffff, 0.6); key.position.set(-4, 5, 6); scene.add(key);
+  const rim = new T.PointLight(0xffc766, 1.6, 30); rim.position.set(3.5, 1.5, -4); scene.add(rim);
   const fill = new T.PointLight(0xffffff, 0.35, 30); fill.position.set(4, -1, 5); scene.add(fill);
 
   const jar = new T.Group(); scene.add(jar);
   const seg = 72;
   // vetro: profilo di un vasetto con spalla e collo
   const prof = [[0, -1.25], [0.9, -1.25], [0.99, -1.17], [1.0, -1.05], [1.0, 0.92], [0.97, 1.02], [0.86, 1.12], [0.8, 1.16], [0.8, 1.34], [0.0, 1.34]].map(p => new T.Vector2(p[0], p[1]));
-  const glassMat = new T.MeshPhongMaterial({ color: 0xffffff, specular: 0xffffff, shininess: 140, transparent: true, opacity: 0.2, side: T.DoubleSide, depthWrite: false });
+  const glassMat = new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.6, transparent: true, opacity: 0.28, side: T.DoubleSide, depthWrite: false });
   jar.add(new T.Mesh(new T.LatheGeometry(prof, seg), glassMat));
   // miele
-  const honeyMat = new T.MeshPhongMaterial({ color: 0xf0c94a, specular: 0x8a6a40, shininess: 60, emissive: 0x3a2000 });
+  const honeyMat = new T.MeshPhysicalMaterial({ color: 0xf0c94a, metalness: 0, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 0.9, emissive: 0x3a2000 });
   const honeyProf = [[0, -1.19], [0.88, -1.19], [0.95, -1.12], [0.955, -1.0], [0.955, 0.9], [0.92, 0.98], [0.0, 0.98]].map(p => new T.Vector2(p[0], p[1]));
   const honey = new T.Mesh(new T.LatheGeometry(honeyProf, seg), honeyMat);
   jar.add(honey);
@@ -32,14 +42,14 @@ window.makeJar3D = (host, honeys) => {
   const hl = new T.Mesh(new T.PlaneGeometry(0.09, 1.7), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.38, depthWrite: false }));
   hl.position.set(-0.42, 0.0, 1.06); hl.rotation.y = -0.35; scene.add(hl);
   // coperchio
-  const lidMat = new T.MeshPhongMaterial({ color: 0xb48a33, specular: 0xffe7a3, shininess: 70, emissive: 0x1a1000 });
+  const lidMat = new T.MeshStandardMaterial({ color: 0xd9ad55, metalness: 1, roughness: 0.28, envMapIntensity: 1.3 });
   const lid = new T.Mesh(new T.CylinderGeometry(0.9, 0.9, 0.34, seg), lidMat); lid.position.y = 1.47; jar.add(lid);
   const lidTop = new T.Mesh(new T.CylinderGeometry(0.84, 0.9, 0.06, seg), lidMat); lidTop.position.y = 1.67; jar.add(lidTop);
   for (let i = 0; i < 3; i++) { const r = new T.Mesh(new T.TorusGeometry(0.905, 0.012, 6, seg), lidMat); r.rotation.x = Math.PI / 2; r.position.y = 1.38 + i * 0.09; jar.add(r); }
   // etichetta con il nome del miele
   const lc = document.createElement('canvas'); lc.width = 1024; lc.height = 420;
   const lx = lc.getContext('2d');
-  const tex = new T.CanvasTexture(lc);
+  const tex = new T.CanvasTexture(lc); tex.encoding = T.sRGBEncoding;
   const drawLabel = name => {
     lx.fillStyle = '#f3e7cf'; lx.fillRect(0, 0, 1024, 420);
     lx.strokeStyle = '#a5560c'; lx.lineWidth = 4; lx.strokeRect(26, 26, 972, 368);
@@ -51,11 +61,11 @@ window.makeJar3D = (host, honeys) => {
     tex.needsUpdate = true;
   };
   const labelW = 2.3;
-  const label = new T.Mesh(new T.CylinderGeometry(1.008, 1.008, 1.05, seg, 1, true, -labelW / 2, labelW), new T.MeshLambertMaterial({ map: tex, side: T.FrontSide }));
+  const label = new T.Mesh(new T.CylinderGeometry(1.008, 1.008, 1.05, seg, 1, true, -labelW / 2, labelW), new T.MeshStandardMaterial({ map: tex, roughness: 0.85, metalness: 0, side: T.FrontSide }));
   label.position.y = -0.1; jar.add(label);
   jar.rotation.x = 0.06;
 
-  const cols = honeys.map(h => new T.Color(h.color));
+  const cols = honeys.map(h => new T.Color(h.color).convertSRGBToLinear());
   let cur = -1, target = 0, shown = 0, last = performance.now(), on = true, prog = 0, tiltV = 0;
   const setName = i => { if (i !== cur) { cur = i; drawLabel(honeys[i].name); } };
   setName(0);
@@ -72,7 +82,7 @@ window.makeJar3D = (host, honeys) => {
     const f = shown * (cols.length - 1), i = Math.min(cols.length - 2, Math.floor(f)), k = f - i;
     const e = k < 0.35 ? 0 : k > 0.65 ? 1 : (k - 0.35) / 0.3;
     tmp.copy(cols[i]).lerp(cols[i + 1], e * e * (3 - 2 * e));
-    honeyMat.color.copy(tmp); honeyMat.emissive.copy(tmp).multiplyScalar(0.07);
+    honeyMat.color.copy(tmp); honeyMat.emissive.copy(tmp).multiplyScalar(0.12);
     setName(Math.round(f));
     const vel = (target - prog); prog = target; tiltV += (vel * 6 - tiltV) * 0.08;
     jar.rotation.y = -0.35 + shown * Math.PI * 2.4 + Math.sin(t / 1600) * 0.06;
