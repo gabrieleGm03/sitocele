@@ -73,7 +73,7 @@ void main(){
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        if (++n === 2) { g.ready = true; g.onready && g.onready(); }
+        if (++n === 2) { try { g.size(); g.draw(-1e5, 0, 0, 0); } catch (e) {} g.ready = true; g.onready && g.onready(); }
       };
       im.src = src;
     };
