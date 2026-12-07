@@ -461,27 +461,29 @@ else{
 
   /* tre mieli in stile Apple */
   const sec=$('#mieli');sec.classList.add('pin');
-  const jar3=null;
-  const hs=$$('.hon'),dots=$$('#dots i');
+  const hs=$('.hon'),dots=$('#dots i');
   gsap.set(hs.slice(1),{autoAlpha:0});
-  /* il colore entra piano dal crema della sezione sopra */
-  gsap.fromTo(sec,{backgroundColor:'#f5ecdb'},{backgroundColor:hs[0].dataset.bg,ease:'none',scrollTrigger:{trigger:sec,start:'top 90%',end:'top 10%',scrub:true}});
-  const vt=gsap.timeline({scrollTrigger:{trigger:sec,start:'top top',end:'+=170%',pin:true,scrub:1,
-   onUpdate:s=>{jar3&&jar3.set(Math.max(0,Math.min(1,(s.progress*3-.6)/2)));const i=Math.min(2,Math.floor(s.progress*2.999));dots.forEach((d,j)=>d.classList.toggle('on',j===i));sec.classList.toggle('dark',i===2)}}});
+  gsap.set(sec,{backgroundColor:hs[0].dataset.bg,color:hs[0].dataset.ink});
+  const vt=gsap.timeline({
+    scrollTrigger:{trigger:sec,start:'top top',end:'+=170%',pin:true,scrub:1},
+    onUpdate(){
+      const time=this.time();
+      const index=time>=this.labels.castagno+.45?2:time>=this.labels.millefiori+.45?1:0;
+      dots.forEach((dot,i)=>dot.classList.toggle('on',i===index));
+      sec.classList.toggle('dark',index===2);
+    }
+  });
   vt.from(hs[0].querySelector('.jar img'),{scale:.92,yPercent:4,duration:1,ease:'power2.out'})
     .fromTo(hs[0].querySelector('.shine'),{backgroundPosition:'160% 0'},{backgroundPosition:'-60% 0',duration:1.1,ease:'none'},0);
-  [1,2].forEach(i=>{const a=hs[i-1],b=hs[i],L='t'+i;
-   vt.addLabel(L,'+=.5')
-     .to(a.querySelector('.nm'),{yPercent:-25,autoAlpha:0,duration:.4,ease:'power1.in'},L)
-     .to(a.querySelector('.jar'),{yPercent:-35,rotate:-3,scale:.92,autoAlpha:0,duration:.55,ease:'power1.in'},L)
-     .to(a.querySelector('.notes'),{yPercent:-15,autoAlpha:0,duration:.35,ease:'power1.in'},L)
-     .set(b,{autoAlpha:1},L)
-     .fromTo(sec,{backgroundColor:a.dataset.bg,color:a.dataset.ink},{backgroundColor:b.dataset.bg,color:b.dataset.ink,duration:.9,ease:'none',immediateRender:false},L+'+=.1')
-     .from(b.querySelector('.nm'),{yPercent:25,autoAlpha:0,duration:.7,ease:'power2.out'},L+'+=.5')
-     .from(b.querySelector('.jar'),{yPercent:35,rotate:3,scale:1.05,autoAlpha:0,duration:.85,ease:'power2.out'},L+'+=.35')
-     .from(b.querySelectorAll('.notes>div'),{y:20,autoAlpha:0,stagger:.06,duration:.5},L+'+=.55')
-     .fromTo(b.querySelector('.shine'),{backgroundPosition:'160% 0'},{backgroundPosition:'-60% 0',duration:1.1,ease:'none',immediateRender:false},L+'+=.5')
-     .set(a,{autoAlpha:0},L+'+=.8')});
+  ['millefiori','castagno'].forEach((label,index)=>{
+    const previous=hs[index],next=hs[index+1];
+    vt.addLabel(label,'+=.5')
+      .fromTo(previous,{autoAlpha:1},{autoAlpha:0,duration:.9,ease:'none',immediateRender:false},label)
+      .fromTo(next,{autoAlpha:0},{autoAlpha:1,duration:.9,ease:'none',immediateRender:false},label)
+      .to(sec,{backgroundColor:next.dataset.bg,color:next.dataset.ink,duration:.9,ease:'none'},label)
+      .fromTo(next.querySelector('.jar'),{yPercent:8,scale:.98},{yPercent:0,scale:1,duration:.9,ease:'power2.out',immediateRender:false},label)
+      .fromTo(next.querySelector('.shine'),{backgroundPosition:'160% 0'},{backgroundPosition:'-60% 0',duration:1.1,ease:'none',immediateRender:false},label);
+  });
   vt.to({},{duration:.6});
   /* galleria orizzontale */
   const tr=$('#hzTrack');
