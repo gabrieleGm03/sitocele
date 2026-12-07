@@ -402,19 +402,18 @@ else{
   /* storia: il nido si costruisce e si riempie */
   const cs=$$('#cells .c').sort((a,b)=>a.dataset.d-b.dataset.d);
   const byY=[...cs].sort((a,b)=>b.dataset.y-a.dataset.y);
-  const st=gsap.timeline({scrollTrigger:{trigger:'#storia',start:'top top',end:'+=140%',pin:true,scrub:.35}});
-  st.from('#bigLine',{scale:.6,opacity:0,transformOrigin:'50% 50%',duration:1})
-    .from('#combImg',{scale:1.5,transformOrigin:'50% 50%',duration:2},0)
-    .from(cs,{scale:0,transformOrigin:'50% 50%',duration:.5,stagger:{each:.02}},.2)
-    .to(byY,{fillOpacity:.9,duration:.4,stagger:{each:.025}},1.2)
-    .from('#steps .hx',{scale:0,transformOrigin:'50% 50%',stagger:.5,duration:.4},.8)
-    .to('#bigLine',{rotate:30,transformOrigin:'50% 50%',duration:3},0);
+  const st=gsap.timeline({defaults:{ease:'power3.out'},scrollTrigger:{trigger:'#comb',start:'top 75%',once:true}});
+  st.from('#bigLine',{scale:.7,opacity:0,transformOrigin:'50% 50%',duration:.8})
+    .from('#combImg',{scale:1.3,transformOrigin:'50% 50%',duration:1.1},0)
+    .from(cs,{scale:0,transformOrigin:'50% 50%',duration:.35,stagger:{each:.012}},.1)
+    .to(byY,{fillOpacity:.9,duration:.3,stagger:{each:.012}},.45)
+    .from('#steps .hx',{scale:0,transformOrigin:'50% 50%',stagger:.12,duration:.3},.3);
 
   /* tre mieli in stile Apple */
   const sec=$('#mieli');sec.classList.add('pin');
   const hs=$$('.hon'),dots=$$('#dots i');
   gsap.set(hs.slice(1),{autoAlpha:0});
-  const vt=gsap.timeline({scrollTrigger:{trigger:sec,start:'top top',end:'+=260%',pin:true,scrub:.35,
+  const vt=gsap.timeline({scrollTrigger:{trigger:sec,start:'top top',end:'+=170%',pin:true,scrub:.35,
    onUpdate:s=>{const i=Math.min(2,Math.floor(s.progress*2.999));dots.forEach((d,j)=>d.classList.toggle('on',j===i));sec.classList.toggle('dark',i===2)}}});
   vt.from(hs[0].querySelector('.jar img'),{rotate:-8,y:60,duration:1});
   [1,2].forEach(i=>{const a=hs[i-1],b=hs[i];
