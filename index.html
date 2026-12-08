@@ -88,8 +88,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
 <div class="bar" id="bar"></div>
 <header class="top" id="top">
   <a class="brand" href="#home"><img src="img/logo-mark.webp" alt="">Le Api di Sephora</a>
-  <nav class="nav" aria-label="Principale"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="shop.html?v=31">Shop</a><a href="#contatti">Contatti</a></nav>
-  <a class="cart" href="shop.html?v=31">Carrello <b data-count>0</b></a>
+  <nav class="nav" aria-label="Principale"><a href="#storia">Storia</a><a href="#mieli">I mieli</a><a href="shop.html?v=32">Shop</a><a href="#contatti">Contatti</a></nav>
+  <a class="cart" href="shop.html?v=32">Carrello <b data-count>0</b></a>
 </header>
 
 <style>
@@ -97,7 +97,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
 .hero-ph{position:absolute;inset:0;overflow:hidden}
 .hero-ph img,.hero-ph video{width:100%;height:100%;object-fit:cover;object-position:60% 55%;display:block}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translateX(-1%)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(245,236,219,.9) 0%,rgba(245,236,219,.7) 30%,rgba(245,236,219,0) 55%),linear-gradient(0deg,rgba(245,236,219,.95) 0%,rgba(245,236,219,0) 26%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;opacity:var(--ov,1);background:linear-gradient(90deg,rgba(245,236,219,.9) 0%,rgba(245,236,219,.7) 30%,rgba(245,236,219,0) 55%),linear-gradient(0deg,rgba(245,236,219,.95) 0%,rgba(245,236,219,0) 26%);pointer-events:none}
+.hero-dim{position:absolute;inset:0;z-index:1;background:rgba(28,16,8,.5);opacity:0;pointer-events:none}
+.manif{display:none}
+.fx .manif{position:absolute;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none;padding:0 12vw}
+.manif p{margin:0;text-align:center;color:var(--paper);font:500 clamp(44px,6.2vw,108px)/1.02 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.manif em{color:var(--honey);font-style:italic}
+.manif .mw{display:inline-block;opacity:0}
 .hero-main{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:40px;padding:140px max(4vw,20px) 56px}
 .hero-txt .kick{font:500 16px var(--sans);color:var(--amber);margin:0 0 20px}
 .hero h1{font-size:clamp(68px,9.6vw,160px);line-height:.88;letter-spacing:-.03em;font-weight:600}
@@ -126,7 +132,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
 @media (max-width:900px){.hero-main{grid-template-columns:minmax(0,1fr);padding-top:120px}.pick{width:100%}.facts{grid-template-columns:minmax(0,1fr)}.down{display:none}}
 </style>
 <section class="hero" id="home">
-  <div class="hero-ph"><video id="heroVid" src="img/home.mp4?v=2" poster="img/home-video.webp?v=2" autoplay muted loop playsinline preload="auto" aria-label="Tre vasetti di miele su un tavolo di legno, alla luce del mattino"></video></div>
+  <div class="hero-ph"><video id="heroVid" src="img/home.mp4?v=2" poster="img/home-video.webp?v=2" autoplay muted loop playsinline preload="auto" aria-label="Tre vasetti di miele su un tavolo di legno, alla luce del mattino"></video><div class="hero-dim"></div></div>
+  <div class="manif"><p id="manif">Tre mieli. Una montagna. <em>Nessuna fretta.</em></p></div>
   <div class="hero-main">
     <div class="hero-txt">
       <p class="kick">Miele artigianale della Garfagnana</p>
@@ -134,7 +141,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
       <p class="hero-lead">Il lavoro delle api, le fioriture della montagna e una cura tutta artigianale.</p>
       <div class="hero-cta">
         <a class="btn fill mag" href="#mieli">Scopri i mieli <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
-        <a class="btn line mag" href="shop.html?v=31">Vai allo shop</a>
+        <a class="btn line mag" href="shop.html?v=32">Vai allo shop</a>
       </div>
     </div>
   </div>
@@ -142,8 +149,24 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
     <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 16l5-8 3 4 3-6 5 10z"/></svg>Dalle montagne della Garfagnana</span>
     <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="3"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3M4.3 4.3l2.1 2.1M13.6 13.6l2.1 2.1M4.3 15.7l2.1-2.1M13.6 6.4l2.1-2.1"/></svg>Raccolte legate alle fioriture</span>
     <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="10,2 17,6 17,14 10,18 3,14 3,6"/></svg>Lavorazione in piccoli lotti</span>
-    <a class="down" href="#storia"><i></i>Scorri</a>
+    <a class="down" href="#mieli"><i></i>Scorri</a>
   </div>
+</section>
+
+<section class="vars" id="mieli">
+  <div class="wrap vars-head"><h2>Tre mieli, tre stagioni della Garfagnana</h2></div>
+  <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <div class="wrap stage" id="stage"></div>
+</section>
+
+<section class="hz" id="viaggio" aria-labelledby="hzT">
+  <div class="wrap hz-head"><h2 id="hzT" class="rv">Dall'alveare <em>al vasetto</em></h2><p class="rv">Il percorso del nostro miele, dalle arnie tra le colline fino alla tua tavola.</p></div>
+  <div class="hz-wrap"><div class="hz-track" id="hzTrack">
+    <figure class="w1"><div class="im"><img src="img/apiario.webp" alt="Arnie di legno in un prato di montagna con le Apuane sullo sfondo"></div><figcaption><b>L'apiario</b>Le arnie in un prato di montagna, tra le colline della Garfagnana.</figcaption></figure>
+    <figure class="w2"><div class="im"><img src="img/favo2.webp" alt="Telaio di favo con celle piene di miele"></div><figcaption><b>Il favo</b>Le api riempiono le celle di miele e le chiudono con la cera.</figcaption></figure>
+    <figure class="w3"><div class="im"><img src="img/cola.webp" alt="Miele che cola da un cucchiaio di legno"></div><figcaption><b>La lavorazione</b>Con attenzione e in piccoli lotti, per conservarne profumi e carattere.</figcaption></figure>
+    <figure class="w4"><div class="im"><img src="img/home.webp" alt="Tre vasetti di miele su un tavolo di legno"></div><figcaption><b>Il vasetto</b>Ogni vasetto racconta il momento della sua raccolta.</figcaption></figure>
+  </div></div>
 </section>
 
 <style>
@@ -233,11 +256,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
 .vars.pin.has3d .jar>*{opacity:0!important}
 .vars.pin.has3d .jar::before,.vars.pin.has3d .jar::after{display:none}
 </style>
-<section class="vars" id="mieli">
-  <div class="wrap vars-head"><h2>Tre mieli, tre stagioni della Garfagnana</h2></div>
-  <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-  <div class="wrap stage" id="stage"></div>
-</section>
+
 
 <style>
 .hz{background:var(--wax);color:var(--paper);padding:110px 0 120px;overflow:hidden}
@@ -254,15 +273,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
 .hz .w1{width:60vw}.hz .w2{width:32vw}.hz .w3{width:28vw}.hz .w4{width:46vw}
 @media (max-width:900px){.hz-head{grid-template-columns:minmax(0,1fr)}.hz-wrap{overflow-x:auto;scroll-snap-type:x mandatory}.hz figure{scroll-snap-align:start;height:440px}.hz .w1,.hz .w2,.hz .w3,.hz .w4{width:82vw}.hz .im img{width:100%;left:0}}
 </style>
-<section class="hz" id="viaggio" aria-labelledby="hzT">
-  <div class="wrap hz-head"><h2 id="hzT" class="rv">Dall'alveare <em>al vasetto</em></h2><p class="rv">Il percorso del nostro miele, dalle arnie tra le colline fino alla tua tavola.</p></div>
-  <div class="hz-wrap"><div class="hz-track" id="hzTrack">
-    <figure class="w1"><div class="im"><img src="img/apiario.webp" alt="Arnie di legno in un prato di montagna con le Apuane sullo sfondo"></div><figcaption><b>L'apiario</b>Le arnie in un prato di montagna, tra le colline della Garfagnana.</figcaption></figure>
-    <figure class="w2"><div class="im"><img src="img/favo2.webp" alt="Telaio di favo con celle piene di miele"></div><figcaption><b>Il favo</b>Le api riempiono le celle di miele e le chiudono con la cera.</figcaption></figure>
-    <figure class="w3"><div class="im"><img src="img/cola.webp" alt="Miele che cola da un cucchiaio di legno"></div><figcaption><b>La lavorazione</b>Con attenzione e in piccoli lotti, per conservarne profumi e carattere.</figcaption></figure>
-    <figure class="w4"><div class="im"><img src="img/home.webp" alt="Tre vasetti di miele su un tavolo di legno"></div><figcaption><b>Il vasetto</b>Ogni vasetto racconta il momento della sua raccolta.</figcaption></figure>
-  </div></div>
-</section>
+
 
 <style>
 .prods{background:var(--paper);padding:130px 0 110px}
@@ -292,7 +303,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
   <div class="wrap">
     <div class="prods-head"><h2 class="rv">Dall'alveare alla tua tavola</h2><p class="rv">Una piccola selezione per conoscere i profumi della Garfagnana e i prodotti che nascono dall'alveare.</p></div>
     <div class="grid" id="grid"></div>
-    <div class="more"><p>Nello shop trovi anche propoli, polline, pappa reale fresca, Propoli Junior e Propoli Spray.</p><a class="btn line mag" href="shop.html?v=31">Vedi tutto lo shop</a></div>
+    <div class="more"><p>Nello shop trovi anche propoli, polline, pappa reale fresca, Propoli Junior e Propoli Spray.</p><a class="btn line mag" href="shop.html?v=32">Vedi tutto lo shop</a></div>
   </div>
 </section>
 
@@ -361,18 +372,18 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacin
     <footer class="ft">
 <div class="ft-in">
   <div class="ft-id">
-    <a class="ft-brand" href="index.html?v=31"><img src="img/logo-mark.webp" alt="">Le Api di Sephora</a>
+    <a class="ft-brand" href="index.html?v=32"><img src="img/logo-mark.webp" alt="">Le Api di Sephora</a>
     <address>Castelnuovo di Garfagnana (LU)<br>Toscana, Italia</address>
     <p class="ft-ct"><a href="tel:+390583000000">+39 0583 000000</a><a href="mailto:info@leapidisephora.it">info@leapidisephora.it</a></p>
   </div>
-  <nav class="ft-col" aria-label="Esplora"><h3>Esplora</h3><a href="index.html?v=31#storia">La nostra storia</a><a href="index.html?v=31#mieli">I mieli</a><a href="shop.html?v=31">Shop</a><a href="checkout.html?v=31">Richiesta d'ordine</a></nav>
-  <nav class="ft-col" aria-label="Informazioni"><h3>Informazioni</h3><a href="index.html?v=31#contatti">Contatti</a><a href="condizioni.html?v=31">Condizioni di vendita</a><a href="privacy.html?v=31">Privacy Policy</a><a href="cookie.html?v=31">Cookie Policy</a>
+  <nav class="ft-col" aria-label="Esplora"><h3>Esplora</h3><a href="index.html?v=32#storia">La nostra storia</a><a href="index.html?v=32#mieli">I mieli</a><a href="shop.html?v=32">Shop</a><a href="checkout.html?v=32">Richiesta d'ordine</a></nav>
+  <nav class="ft-col" aria-label="Informazioni"><h3>Informazioni</h3><a href="index.html?v=32#contatti">Contatti</a><a href="condizioni.html?v=32">Condizioni di vendita</a><a href="privacy.html?v=32">Privacy Policy</a><a href="cookie.html?v=32">Cookie Policy</a>
     <div class="ft-soc"><a href="https://www.instagram.com/leapidisephora/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/leapidisephora" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"/></svg></a></div></nav>
   <form class="ft-nl" id="ftNl" novalidate>
     <h3>Newsletter</h3>
     <p class="ft-t">Iscriviti per sapere quando arrivano le nuove raccolte</p>
     <label class="ft-field"><span class="sr">La tua email</span><input type="email" name="email" placeholder="La tua email" autocomplete="email" required><button type="submit" aria-label="Iscriviti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></label>
-    <label class="ft-ok"><input type="checkbox" name="ok" required><span>Ho letto e compreso la <a href="privacy.html?v=31">Privacy Policy</a></span></label>
+    <label class="ft-ok"><input type="checkbox" name="ok" required><span>Ho letto e compreso la <a href="privacy.html?v=32">Privacy Policy</a></span></label>
     <p class="ft-msg" aria-live="polite"></p>
   </form>
 </div>
@@ -409,13 +420,13 @@ const honeys=[
  {n:'Castagno',k:'Deciso',bg:'#4a2412',ink:'#f5ecdb',img:'castagno',p:'Da 7,00 EUR',col:'Ambra scuro, quasi bruno',gus:'Intenso, con un finale amarognolo',uso:'Formaggi stagionati, carni, chi ama i gusti decisi'}];
 $('#stage').innerHTML=honeys.map(h=>`<article class="hon" data-bg="${h.bg}" data-ink="${h.ink}">
  <h3 class="nm"><small>${h.k}</small>${h.n}</h3>
- <div class="jar"><a class="jw" href="shop.html?v=31#${h.img}" aria-label="Acquista il miele di ${h.n.toLowerCase()} nello shop"><span class="jl"><img src="img/jar-${h.img}.webp" alt="Vasetto di miele di ${h.n.toLowerCase()}"><i class="shine" style="--m:url(img/jar-${h.img}.webp)"></i></span></a></div>
- <dl class="notes"><div><dt>Colore</dt><dd>${h.col}</dd></div><div><dt>Sapore</dt><dd>${h.gus}</dd></div><div><dt>A tavola</dt><dd>${h.uso}</dd></div><div class="pr"><dt class="sr">Prezzo</dt><dd>${h.p}<a class="buy" href="shop.html?v=31#${h.img}">Acquista <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></dd></div></dl></article>`).join('');
+ <div class="jar"><a class="jw" href="shop.html?v=32#${h.img}" aria-label="Acquista il miele di ${h.n.toLowerCase()} nello shop"><span class="jl"><img src="img/jar-${h.img}.webp" alt="Vasetto di miele di ${h.n.toLowerCase()}"><i class="shine" style="--m:url(img/jar-${h.img}.webp)"></i></span></a></div>
+ <dl class="notes"><div><dt>Colore</dt><dd>${h.col}</dd></div><div><dt>Sapore</dt><dd>${h.gus}</dd></div><div><dt>A tavola</dt><dd>${h.uso}</dd></div><div class="pr"><dt class="sr">Prezzo</dt><dd>${h.p}<a class="buy" href="shop.html?v=32#${h.img}">Acquista <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></dd></div></dl></article>`).join('');
 $$('.notes .pr dt').forEach(d=>d.remove());
 $('#stage').insertAdjacentHTML('beforeend','<div class="j3d" aria-hidden="true"><div id="j3dHost"></div></div>');
 
 const prods=[['Miele','Acacia','Da 6,50 EUR','jar-acacia','#efe0a0'],['Miele','Millefiori','Da 6,00 EUR','jar-millefiori','#eab35a'],['Miele','Castagno','Da 7,00 EUR','jar-castagno','#c98a4a'],['Miele in favo','Acacia','Da 10,00 EUR','favo2','#e9c87a']];
-$('#grid').innerHTML=prods.map(p=>`<a class="card" href="shop.html?v=31#${p[3]==='favo2'?'favo':p[3].replace('jar-','')}" style="--tone:${p[4]}"><div class="ph${p[3]==='favo2'?' cov':''}"><img src="img/${p[3]}.webp" alt="${p[1]}"></div><div class="tx"><span><small>${p[0]}</small><strong>${p[1]}</strong></span><em>${p[2]}</em></div></a>`).join('');
+$('#grid').innerHTML=prods.map(p=>`<a class="card" href="shop.html?v=32#${p[3]==='favo2'?'favo':p[3].replace('jar-','')}" style="--tone:${p[4]}"><div class="ph${p[3]==='favo2'?' cov':''}"><img src="img/${p[3]}.webp" alt="${p[1]}"></div><div class="tx"><span><small>${p[0]}</small><strong>${p[1]}</strong></span><em>${p[2]}</em></div></a>`).join('');
 
 const words=['Castagno','Acacia','Millefiori','Propoli','Polline','Miele in favo','Pappa reale'];
 const seq=words.map(w=>`<span>${w}${HEX}</span>`).join('');
@@ -459,7 +470,19 @@ else{
   hero.addEventListener('pointerleave',()=>{tx(0)})}
 
  /* parallasse hero in uscita */
- gsap.to('.hero-main',{yPercent:-4,opacity:.85,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+ /* prima scrollata: il video diventa un riquadro e si accende la frase */
+ const mf=$('#manif');
+ if(mf){const parts=[];mf.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(t=>parts.push(t.trim()?'<span class="mw">'+t+'</span>':t))}else{n.innerHTML=n.textContent.split(/(\s+)/).map(t=>t.trim()?'<span class="mw">'+t+'</span>':t).join('');parts.push(n.outerHTML)}});mf.innerHTML=parts.join('')}
+ const ht=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'+=120%',pin:true,scrub:1,anticipatePin:1,
+   onLeave:s=>{const t=s.getTween&&s.getTween();t&&t.progress(1)},onLeaveBack:s=>{const t=s.getTween&&s.getTween();t&&t.progress(1)}}});
+ ht.to('.hero-main',{y:-80,autoAlpha:0,duration:.35,ease:'power1.in'},0)
+   .to('.facts',{autoAlpha:0,duration:.25},0)
+   .to(hero,{'--ov':0,duration:.35,ease:'none'},0)
+   .fromTo('.hero-ph',{clipPath:'inset(0% 0% 0% 0% round 0px)'},{clipPath:'inset(11% 8% 11% 8% round 34px)',duration:.6,ease:'power2.inOut'},.05)
+   .to('.hero-dim',{opacity:1,duration:.5},.15)
+   .to('#manif .mw',{opacity:1,y:0,stagger:.08,duration:.25,ease:'power1.out'},.35)
+   .fromTo('#manif .mw',{y:24},{y:0,stagger:.08,duration:.25,ease:'none',immediateRender:false},.35)
+   .to({}, {duration:.25});
 
  /* barra di avanzamento e header */
  gsap.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
